@@ -9,142 +9,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ════════════════════ TOKENS ════════════════════ */
 :root{
-  --brand:#7C3AED;
-  --brand-2:#6024C9;
-  --brand-soft:rgba(124,58,237,.10);
-  --brand-softer:rgba(124,58,237,.06);
-  --brand-ring:rgba(124,58,237,.22);
-
-  --bg:#F1F1F7;
-  --surface:#FFFFFF;
-  --surface-2:#F6F6FB;
-  --line:rgba(17,18,38,.08);
-  --line-2:rgba(17,18,38,.13);
-
-  --ink:#15162A;
-  --ink-2:#5A5C72;
-  --ink-3:#9A9CB0;
-
-  --green:#16A34A;
-  --green-soft:#E9F8EE;
-  --red:#E0354B;
-  --amber:#F5A623;
-
+  --brand:#7C3AED;--brand-2:#6024C9;
+  --brand-soft:rgba(124,58,237,.10);--brand-softer:rgba(124,58,237,.06);--brand-ring:rgba(124,58,237,.22);
+  --bg:#F1F1F7;--surface:#FFFFFF;--surface-2:#F6F6FB;
+  --line:rgba(17,18,38,.08);--line-2:rgba(17,18,38,.13);
+  --ink:#15162A;--ink-2:#5A5C72;--ink-3:#9A9CB0;
+  --green:#16A34A;--green-soft:#E9F8EE;--red:#E0354B;--amber:#F5A623;
   --ff:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   --ff-serif:'Cormorant Garamond',Georgia,serif;
-
-  --r-sm:12px;
-  --r:16px;
-  --r-lg:22px;
-  --r-xl:28px;
-
-  --ease:cubic-bezier(.22,.68,0,1.18);
-  --ease-out:cubic-bezier(.16,1,.3,1);
-
+  --r-sm:12px;--r:16px;--r-lg:22px;--r-xl:28px;
+  --ease:cubic-bezier(.22,.68,0,1.18);--ease-out:cubic-bezier(.16,1,.3,1);
   --sh-sm:0 1px 2px rgba(20,20,43,.05),0 2px 6px rgba(20,20,43,.04);
   --sh:0 4px 14px rgba(20,20,43,.07),0 1px 3px rgba(20,20,43,.05);
   --sh-lg:0 16px 44px rgba(20,20,43,.13),0 4px 12px rgba(20,20,43,.07);
   --sh-brand:0 12px 28px rgba(124,58,237,.30);
-
-  --maxw:468px;
-  --safe-b:env(safe-area-inset-bottom,0px);
+  --maxw:468px;--safe-b:env(safe-area-inset-bottom,0px);
 }
-
-/* ════════════════════ RESET ════════════════════ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  font-family:var(--ff);color:var(--ink);
-  background:#DDDDE8;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow:hidden;
-}
+body{font-family:var(--ff);color:var(--ink);background:#DDDDE8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input{font-family:inherit}
 ::-webkit-scrollbar{width:0;height:0}
 
-/* ════════════════════ PAGE / DEVICE FRAME ════════════════════ */
-#page{
-  height:100dvh;display:flex;align-items:center;justify-content:center;
-  background:
-    radial-gradient(900px 600px at 8% 0%,rgba(124,58,237,.13),transparent 55%),
-    radial-gradient(700px 500px at 92% 100%,rgba(124,58,237,.10),transparent 50%),
-    radial-gradient(600px 400px at 50% 50%,rgba(200,190,255,.06),transparent 60%),
-    #DDDDE8;
-  overflow:hidden;
-}
+/* PAGE / DEVICE FRAME */
+#page{height:100dvh;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 600px at 8% 0%,rgba(124,58,237,.13),transparent 55%),radial-gradient(700px 500px at 92% 100%,rgba(124,58,237,.10),transparent 50%),radial-gradient(600px 400px at 50% 50%,rgba(200,190,255,.06),transparent 60%),#DDDDE8;overflow:hidden;}
+#page::before,#page::after{content:"";position:absolute;border-radius:50%;pointer-events:none;animation:blob-float 8s ease-in-out infinite alternate;}
+#page::before{width:560px;height:560px;top:-120px;left:-140px;background:radial-gradient(circle,rgba(124,58,237,.09),transparent 70%);animation-duration:9s;}
+#page::after{width:480px;height:480px;bottom:-100px;right:-100px;background:radial-gradient(circle,rgba(124,58,237,.07),transparent 70%);animation-duration:11s;animation-delay:-4s;}
+@keyframes blob-float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,20px) scale(1.08)}}
+#app{position:relative;width:100%;max-width:var(--maxw);height:100dvh;background:var(--bg);overflow:hidden;isolation:isolate;}
 
-/* Floating ambient blobs (desktop only) */
-#page::before,#page::after{
-  content:"";position:absolute;border-radius:50%;pointer-events:none;
-  animation:blob-float 8s ease-in-out infinite alternate;
-}
-#page::before{
-  width:560px;height:560px;top:-120px;left:-140px;
-  background:radial-gradient(circle,rgba(124,58,237,.09),transparent 70%);
-  animation-duration:9s;
-}
-#page::after{
-  width:480px;height:480px;bottom:-100px;right:-100px;
-  background:radial-gradient(circle,rgba(124,58,237,.07),transparent 70%);
-  animation-duration:11s;animation-delay:-4s;
-}
-@keyframes blob-float{
-  0%{transform:translate(0,0) scale(1)}
-  100%{transform:translate(30px,20px) scale(1.08)}
-}
+/* MAIN AREA */
+#main-area{position:relative;width:100%;height:100%;overflow:hidden;}
 
-#app{
-  position:relative;width:100%;max-width:var(--maxw);height:100dvh;
-  background:var(--bg);overflow:hidden;isolation:isolate;
-}
-@media(min-width:520px){
-  #app{
-    height:min(900px,95dvh);
-    border-radius:38px;
-    box-shadow:
-      var(--sh-lg),
-      0 0 0 1px rgba(255,255,255,.18),
-      0 0 0 8px rgba(255,255,255,.06),
-      0 40px 80px rgba(20,20,43,.18);
-  }
-  /* Desktop watermark badge */
-  #page-badge{
-    position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
-    display:flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.60);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border:1px solid rgba(255,255,255,.7);border-radius:40px;
-    padding:7px 18px;font-size:12px;font-weight:700;color:var(--ink-2);
-    letter-spacing:.02em;box-shadow:0 2px 12px rgba(20,20,43,.08);
-    pointer-events:none;white-space:nowrap;
-  }
-  #page-badge span{color:var(--brand);font-weight:800}
-}
-@media(max-width:519px){
-  #page-badge{display:none}
-}
+/* DESKTOP ELEMENTS — hidden on mobile */
+#desktop-sidebar{display:none}
+#desktop-right-panel{display:none}
+#home-hero-desktop{display:none}
+.dt-bar{display:none}
 
-/* ════════════════════ LOADING ════════════════════ */
+/* LOADING */
 #loading{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);transition:opacity .45s,visibility .45s}
 #loading.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .load-ring{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--brand-soft);border-top-color:var(--brand);animation:spin .85s linear infinite}
 .load-text{font-size:12.5px;color:var(--ink-3);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ════════════════════ SCREENS ════════════════════ */
+/* SCREENS */
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out),visibility .32s;z-index:1}
 .screen.active{opacity:1;visibility:visible;transform:none;z-index:2}
 .screen-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 
-/* ════════════════════ APP HEADER ════════════════════ */
-.app-header{
-  flex-shrink:0;display:flex;align-items:center;gap:12px;
-  padding:max(14px,env(safe-area-inset-top)) 18px 14px;
-  background:transparent;
-}
+/* APP HEADER */
+.app-header{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 18px 14px;background:transparent;}
 .hdr-btn{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.18s;flex-shrink:0}
 .hdr-btn:active{transform:scale(.9);background:rgba(0,0,0,.04)}
 .hdr-btn svg{width:23px;height:23px}
@@ -156,18 +76,9 @@ input{font-family:inherit}
 .bell{position:relative}
 .bell::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--brand);border:2px solid var(--bg)}
 
-/* ════════════════════ WELCOME ════════════════════ */
-#screen-welcome{background:
-  radial-gradient(900px 520px at 18% 8%,rgba(124,58,237,.07),transparent 60%),
-  radial-gradient(700px 500px at 95% 40%,rgba(180,160,255,.10),transparent 55%),
-  linear-gradient(180deg,#F7F7FC,#EFEFF6);
-  overflow-y:auto}
-.silk{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background:
-   radial-gradient(closest-side at 25% 30%,rgba(255,255,255,.9),transparent),
-   radial-gradient(closest-side at 78% 22%,rgba(231,225,255,.7),transparent),
-   radial-gradient(closest-side at 60% 75%,rgba(255,255,255,.85),transparent);
-   filter:blur(2px)}
+/* WELCOME */
+#screen-welcome{background:radial-gradient(900px 520px at 18% 8%,rgba(124,58,237,.07),transparent 60%),radial-gradient(700px 500px at 95% 40%,rgba(180,160,255,.10),transparent 55%),linear-gradient(180deg,#F7F7FC,#EFEFF6);overflow-y:auto}
+.silk{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(closest-side at 25% 30%,rgba(255,255,255,.9),transparent),radial-gradient(closest-side at 78% 22%,rgba(231,225,255,.7),transparent),radial-gradient(closest-side at 60% 75%,rgba(255,255,255,.85),transparent);filter:blur(2px)}
 .silk svg{position:absolute;inset:0;width:100%;height:100%}
 .welcome-inner{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100%;padding:max(28px,env(safe-area-inset-top)) 0 0}
 .w-top{text-align:center;padding:14px 30px 0}
@@ -188,13 +99,7 @@ input{font-family:inherit}
 .phone-cc svg{width:15px;height:15px;color:var(--ink-3);margin-left:-1px}
 #phone-input{flex:1;border:none;outline:none;background:none;height:56px;padding:0 16px;font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
 #phone-input::placeholder{color:var(--ink-3);font-weight:500;letter-spacing:.02em}
-.btn-primary{
-  width:100%;height:58px;border-radius:17px;
-  background:linear-gradient(135deg,var(--brand),var(--brand-2));
-  color:#fff;font-size:16.5px;font-weight:700;letter-spacing:.01em;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:var(--sh-brand);transition:.18s var(--ease);
-}
+.btn-primary{width:100%;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:16.5px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--sh-brand);transition:.18s var(--ease);}
 .btn-primary:active{transform:translateY(1px) scale(.99)}
 .btn-primary:disabled{opacity:.45;box-shadow:none;cursor:default}
 .btn-primary svg{width:20px;height:20px}
@@ -205,7 +110,7 @@ input{font-family:inherit}
 .powered b{color:var(--brand);font-weight:700}
 .powered span{color:var(--ink-2);font-weight:700}
 
-/* ════════════════════ HOME ════════════════════ */
+/* HOME */
 .home-pad{padding:2px 18px 120px}
 .stat-row{display:flex;gap:12px;margin-bottom:20px}
 .stat-card{flex:1;background:var(--surface);border-radius:var(--r-lg);padding:15px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh-sm)}
@@ -213,30 +118,20 @@ input{font-family:inherit}
 .stat-ic svg{width:22px;height:22px;color:var(--brand)}
 .stat-num{font-size:22px;font-weight:800;line-height:1;color:var(--brand)}
 .stat-lbl{font-size:12px;color:var(--ink-2);font-weight:600;margin-top:3px}
-.new-btn{
-  flex:1.05;border-radius:var(--r-lg);
-  background:linear-gradient(135deg,var(--brand),var(--brand-2));
-  color:#fff;font-size:15px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:var(--sh-brand);transition:.18s var(--ease);padding:0 12px;
-}
+.new-btn{flex:1.05;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sh-brand);transition:.18s var(--ease);padding:0 12px;}
 .new-btn:active{transform:scale(.97)}
 .new-btn svg{width:20px;height:20px}
-
 .chips{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none}
 .chip{flex-shrink:0;height:40px;padding:0 18px;border-radius:13px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink-2);border:1.5px solid var(--line);transition:.18s}
 .chip.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px var(--brand-ring)}
 .chip:active{transform:scale(.95)}
-
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 13px}
 .section-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .see-all{font-size:13.5px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:3px}
 .see-all svg{width:14px;height:14px}
-
 .look-row{display:flex;gap:13px;overflow-x:auto;padding:2px 18px 2px 0;margin:0 -18px 22px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
 .look-row{padding-left:0}
 .look-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-
 .look-card{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);box-shadow:var(--sh);aspect-ratio:3/4.1;cursor:pointer;transition:.2s var(--ease)}
 .look-row .look-card{flex:0 0 56%;scroll-snap-align:start}
 .look-card:active{transform:scale(.975)}
@@ -248,21 +143,14 @@ input{font-family:inherit}
 .look-menu:active{transform:scale(.85)}
 .look-menu svg{width:17px;height:17px;color:var(--ink)}
 .look-time{position:absolute;left:12px;bottom:11px;color:#fff;font-size:12.5px;font-weight:700;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.4)}
-
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:50px 30px;gap:6px}
 .empty-emoji{font-size:60px;margin-bottom:8px;filter:saturate(.9)}
 .empty-t{font-size:18px;font-weight:800}
 .empty-s{font-size:14px;color:var(--ink-2);font-weight:500;line-height:1.5;max-width:260px}
 .empty-cta{margin-top:18px;height:50px;padding:0 26px;border-radius:15px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:15px;box-shadow:var(--sh-brand)}
 
-/* ════════════════════ BOTTOM NAV ════════════════════ */
-.bottom-nav{
-  position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;
-  height:66px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-radius:22px;box-shadow:0 8px 30px rgba(20,20,43,.14),0 0 0 1px rgba(0,0,0,.03);
-  display:flex;align-items:center;justify-content:space-around;
-  opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s var(--ease-out);
-}
+/* BOTTOM NAV */
+.bottom-nav{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;height:66px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 8px 30px rgba(20,20,43,.14),0 0 0 1px rgba(0,0,0,.03);display:flex;align-items:center;justify-content:space-around;opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s var(--ease-out);}
 .bottom-nav.show{opacity:1;visibility:visible;transform:none}
 .nav-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-3);transition:.18s;position:relative;height:100%;justify-content:center}
 .nav-i svg{width:23px;height:23px}
@@ -271,24 +159,22 @@ input{font-family:inherit}
 .nav-i.active::before{content:"";position:absolute;top:9px;width:26px;height:3px;border-radius:3px;background:var(--brand)}
 .nav-i:active{transform:scale(.9)}
 
-/* ════════════════════ STEPPER ════════════════════ */
+/* STEPPER */
 .stepper{display:flex;align-items:center;padding:6px 26px 22px}
-.step{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px}
 .step-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;background:var(--surface-2);color:var(--ink-3);border:1.5px solid var(--line-2);transition:.25s}
 .step-dot svg{width:19px;height:19px}
-.step.done .step-dot{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 4px 12px var(--brand-ring)}
-.step.active .step-dot{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 4px 12px var(--brand-ring)}
+.step.done .step-dot,.step.active .step-dot{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 4px 12px var(--brand-ring)}
 .step-lbl{font-size:12.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
 .step.done .step-lbl,.step.active .step-lbl{color:var(--ink)}
 .step-line{flex:1;height:2px;background:var(--line-2);margin:0 4px;margin-bottom:26px;border-radius:2px;transition:.25s}
 .step-line.done{background:var(--brand)}
 
-/* ════════════════════ TRY-ON ════════════════════ */
+/* TRY-ON */
 .tryon-pad{padding:0 18px 18px}
 .panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-sm);margin-bottom:18px}
 .panel-title{font-size:17px;font-weight:800;margin-bottom:16px;letter-spacing:-.01em}
 .panel-title .hint{float:right;font-size:13px;font-weight:600;color:var(--ink-3)}
-
 .yourphoto{display:flex;align-items:center;gap:18px}
 .yp-thumb{width:108px;height:108px;border-radius:18px;overflow:hidden;background:var(--surface-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:38px;border:1.5px solid var(--line)}
 .yp-thumb img{width:100%;height:100%;object-fit:cover}
@@ -297,7 +183,6 @@ input{font-family:inherit}
 .yp-status.ok svg{color:var(--green)}
 .yp-change{font-size:15px;font-weight:700;color:var(--brand);display:inline-flex;align-items:center;gap:6px}
 .yp-change svg{width:16px;height:16px}
-
 .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .prod-slot{aspect-ratio:3/4;border-radius:16px;position:relative;overflow:hidden}
 .prod-slot.filled{background:var(--surface-2);border:1.5px solid var(--line)}
@@ -309,14 +194,13 @@ input{font-family:inherit}
 .prod-add-lbl{font-size:13px;font-weight:700}
 .prod-remove{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;background:rgba(20,18,40,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}
 .prod-remove svg{width:14px;height:14px}
-
 .tryon-foot{flex-shrink:0;padding:14px 18px calc(18px + var(--safe-b));background:linear-gradient(to top,var(--bg) 70%,transparent)}
 .gen-btn{width:100%;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:var(--sh-brand);transition:.18s var(--ease)}
 .gen-btn:active{transform:translateY(1px) scale(.99)}
 .gen-btn:disabled{opacity:.4;box-shadow:none}
 .gen-btn .spark{width:22px;height:22px;color:var(--amber)}
 
-/* ════════════════════ GENERATING ════════════════════ */
+/* GENERATING */
 .gen-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px 30px;overflow-y:auto}
 .gen-ring-wrap{position:relative;width:212px;height:212px;margin-bottom:34px}
 .gen-ring-bg{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--brand-soft),rgba(168,140,255,.18),var(--brand-soft));filter:blur(2px)}
@@ -340,14 +224,13 @@ input{font-family:inherit}
 .gen-safe{display:flex;align-items:center;gap:9px;margin-top:30px;color:var(--ink-2);font-size:14px;font-weight:600}
 .gen-safe svg{width:18px;height:18px;color:var(--brand)}
 
-/* ════════════════════ RESULT ════════════════════ */
+/* RESULT */
 .result-pad{padding:0 18px 120px}
 .success-banner{display:flex;align-items:center;gap:14px;background:var(--green-soft);border:1px solid rgba(22,163,74,.2);border-radius:18px;padding:16px;margin-bottom:20px}
 .success-ic{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .success-ic svg{width:23px;height:23px;color:#fff}
 .success-t{font-size:16px;font-weight:800}
 .success-s{font-size:13.5px;color:#3a7a4f;font-weight:500;margin-top:2px;line-height:1.4}
-
 .carousel{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
 .car-slide{position:relative;flex:0 0 70%;scroll-snap-align:center;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4.2;background:var(--surface-2);box-shadow:var(--sh)}
 .car-slide:only-child{flex:0 0 100%}
@@ -359,7 +242,6 @@ input{font-family:inherit}
 .car-dots{display:flex;justify-content:center;gap:7px;margin-bottom:22px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:.25s}
 .dot.on{width:22px;border-radius:5px;background:var(--brand)}
-
 .detail-card{display:flex;align-items:center;gap:15px;background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--sh-sm);margin-bottom:26px}
 .detail-ic{width:46px;height:46px;border-radius:13px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .detail-ic svg{width:23px;height:23px;color:var(--brand)}
@@ -367,7 +249,6 @@ input{font-family:inherit}
 .detail-s{font-size:13.5px;color:var(--ink-2);font-weight:500;margin-top:2px;line-height:1.4}
 .detail-card .chev{color:var(--ink-3);margin-left:auto}
 .detail-card .chev svg{width:20px;height:20px}
-
 .ask-title{font-size:18px;font-weight:800;margin-bottom:15px;letter-spacing:-.01em}
 .action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:24px}
 .action{background:var(--surface);border-radius:18px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:11px;box-shadow:var(--sh-sm);transition:.16s;border:1px solid var(--line)}
@@ -379,7 +260,6 @@ input{font-family:inherit}
 .a-share .action-ic{background:#E7F8EE;color:var(--green)}
 .a-fav .action-ic{background:#FDE8EF;color:var(--red)}
 .action span{font-size:12px;font-weight:700;color:var(--ink)}
-
 .saved-card{display:flex;align-items:center;gap:14px;background:var(--brand-softer);border:1px solid var(--brand-soft);border-radius:18px;padding:16px}
 .saved-ic{width:42px;height:42px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--sh-sm)}
 .saved-ic svg{width:22px;height:22px;color:var(--brand)}
@@ -388,14 +268,14 @@ input{font-family:inherit}
 .saved-card .chev{margin-left:auto;color:var(--ink-3)}
 .saved-card .chev svg{width:20px;height:20px}
 
-/* ════════════════════ PROFILE ════════════════════ */
+/* PROFILE */
 .profile-pad{padding:8px 18px 120px;text-align:center}
 .pf-avatar{width:118px;height:118px;border-radius:50%;margin:14px auto 16px;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:var(--sh);border:3px solid var(--surface)}
 .pf-avatar img{width:100%;height:100%;object-fit:cover}
 .pf-name{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .pf-num{font-size:15px;color:var(--ink-2);font-weight:600;margin-top:4px}
 .pf-list{margin-top:26px;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);text-align:left}
-.pf-item{display:flex;align-items:center;gap:15px;padding:18px 18px;border-bottom:1px solid var(--line);transition:.15s}
+.pf-item{display:flex;align-items:center;gap:15px;padding:18px;border-bottom:1px solid var(--line);transition:.15s}
 .pf-item:last-child{border-bottom:none}
 .pf-item:active{background:var(--surface-2)}
 .pf-item .ic{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -407,7 +287,7 @@ input{font-family:inherit}
 .pf-item .chev{color:var(--ink-3)}
 .pf-item .chev svg{width:19px;height:19px}
 
-/* ════════════════════ BASE PHOTO SHEET ════════════════════ */
+/* SHEETS */
 .sheet-overlay{position:absolute;inset:0;z-index:120;background:rgba(15,12,35,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:flex-end}
 .sheet-overlay.show{opacity:1;visibility:visible}
 .sheet{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 22px calc(26px + var(--safe-b));transform:translateY(100%);transition:transform .36s var(--ease-out);max-height:90%;overflow-y:auto}
@@ -427,7 +307,7 @@ input{font-family:inherit}
 .sheet .btn-primary{margin-top:20px}
 .base-cancel{width:100%;height:48px;margin-top:12px;font-size:15px;font-weight:700;color:var(--ink-3)}
 
-/* ════════════════════ MENU DRAWER ════════════════════ */
+/* DRAWER */
 .drawer-overlay{position:absolute;inset:0;z-index:130;background:rgba(15,12,35,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s}
 .drawer-overlay.show{opacity:1;visibility:visible}
 .drawer{position:absolute;top:0;left:0;bottom:0;width:80%;max-width:330px;background:var(--surface);transform:translateX(-100%);transition:transform .34s var(--ease-out);display:flex;flex-direction:column;padding:max(26px,env(safe-area-inset-top)) 22px calc(22px + var(--safe-b));box-shadow:var(--sh-lg)}
@@ -442,7 +322,7 @@ input{font-family:inherit}
 .drawer-i.danger{color:var(--red);margin-top:auto}
 .drawer-i.danger svg{color:var(--red)}
 
-/* ════════════════════ ACTION SHEET (card menu) ════════════════════ */
+/* ACTION SHEET */
 .as-overlay{position:absolute;inset:0;z-index:125;background:rgba(15,12,35,.5);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;display:flex;align-items:flex-end}
 .as-overlay.show{opacity:1;visibility:visible}
 .as{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 16px calc(20px + var(--safe-b));transform:translateY(100%);transition:transform .34s var(--ease-out)}
@@ -453,41 +333,156 @@ input{font-family:inherit}
 .as-i.danger{color:var(--red)}
 .as-i.danger svg{color:var(--red)}
 
-/* ════════════════════ FULLSCREEN VIEWER ════════════════════ */
+/* VIEWER */
 #viewer{position:fixed;inset:0;z-index:300;background:rgba(8,6,20,.95);display:none;align-items:center;justify-content:center;padding:20px}
 #viewer.show{display:flex}
 #viewer img{max-width:100%;max-height:90%;border-radius:14px;object-fit:contain}
 #viewer-close{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center}
 #viewer-close svg{width:22px;height:22px}
 
-/* ════════════════════ TOAST ════════════════════ */
-#toast{position:absolute;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,16px);z-index:400;background:rgba(20,18,40,.95);color:#fff;padding:13px 22px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:.3s var(--ease-out);box-shadow:var(--sh-lg);max-width:88%;text-align:center}
+/* TOAST */
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,16px);z-index:400;background:rgba(20,18,40,.95);color:#fff;padding:13px 22px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:.3s var(--ease-out);box-shadow:var(--sh-lg);max-width:88%;text-align:center}
 #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* ════════════════════ ANIM ════════════════════ */
+/* ANIM */
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .skel{background:linear-gradient(100deg,#ececf3 30%,#f5f5fa 50%,#ececf3 70%);background-size:200% 100%;animation:shimmer 1.3s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
 
-/* ════════════════════ MOBILE COMPACT (real phone) ════════════════════
-   Applied when the app fills a real phone screen (< 520px viewport),
-   NOT when shown inside a desktop device-frame                         */
+/* DESKTOP ≥520px */
+@media(min-width:520px){
+  #page{background:var(--bg);align-items:stretch;justify-content:stretch;padding:0}
+  #page::before,#page::after{display:none}
+  #app{max-width:100%;width:100%;height:100dvh;border-radius:0;box-shadow:none;display:flex;flex-direction:row;overflow:hidden}
+  #loading{background:var(--surface)}
+  #main-area{flex:1;position:relative;overflow:hidden;background:var(--bg);min-width:0}
+  .bottom-nav{display:none !important}
+  #page-badge{display:none !important}
+  #toast{bottom:24px}
+  #desktop-sidebar{display:flex;flex-direction:column;width:240px;min-width:240px;height:100%;background:var(--surface);border-right:1.5px solid var(--line);overflow:hidden;flex-shrink:0;z-index:10}
+  #app.pre-login #desktop-sidebar{display:none}
+  .ds-brand{display:flex;align-items:center;gap:12px;padding:20px 20px 18px;border-bottom:1.5px solid var(--line);flex-shrink:0}
+  .ds-brand .hdr-logo{width:38px;height:38px;border-radius:11px;font-size:16px;flex-shrink:0}
+  .ds-brand-name{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .ds-nav{flex:1;padding:12px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+  .ds-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;font-size:14.5px;font-weight:600;color:var(--ink-2);text-align:left;width:100%;transition:.16s}
+  .ds-item svg{width:20px;height:20px;flex-shrink:0;color:var(--ink-3);transition:.16s}
+  .ds-item:hover{background:var(--surface-2);color:var(--ink)}
+  .ds-item:hover svg{color:var(--ink-2)}
+  .ds-item.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+  .ds-item.active svg{color:var(--brand)}
+  .ds-item:active{transform:scale(.97)}
+  .ds-bottom{flex-shrink:0;padding:14px 12px calc(14px + var(--safe-b));border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .ds-stat{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--brand-softer);border-radius:13px;border:1px solid var(--brand-soft)}
+  .ds-stat-ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ds-stat-ic svg{width:18px;height:18px;color:var(--brand)}
+  .ds-stat-n{font-size:20px;font-weight:800;color:var(--brand);line-height:1}
+  .ds-stat-l{font-size:11px;color:var(--ink-2);font-weight:600;margin-top:2px}
+  .ds-new-btn{width:100%;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sh-brand);transition:.18s var(--ease)}
+  .ds-new-btn:active{transform:translateY(1px) scale(.98)}
+  .ds-new-btn svg{width:16px;height:16px}
+  .ds-agent{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2)}
+  .ds-agent-ic{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;overflow:hidden}
+  .ds-agent-ic img{width:100%;height:100%;object-fit:cover}
+  .ds-agent-name{font-size:12.5px;font-weight:700;line-height:1.2}
+  .ds-agent-sub{font-size:11px;color:var(--ink-3);font-weight:600;margin-top:1px}
+  .ds-agent-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+  #desktop-right-panel{display:flex;flex-direction:column;width:300px;min-width:300px;height:100%;background:var(--surface);border-left:1.5px solid var(--line);overflow-y:auto;flex-shrink:0;scrollbar-width:none}
+  #desktop-right-panel::-webkit-scrollbar{display:none}
+  #app.pre-login #desktop-right-panel{display:none}
+  #desktop-right-panel.rp-hidden{display:none}
+  .drp-section{padding:20px 18px;border-bottom:1.5px solid var(--line);flex-shrink:0}
+  .drp-section:last-child{border-bottom:none}
+  .drp-title{font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+  .drp-stepper{display:flex;align-items:flex-start;margin-bottom:14px}
+  .drp-step{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+  .drp-step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--surface-2);color:var(--ink-3);border:1.5px solid var(--line-2);transition:.22s}
+  .drp-step-dot svg{width:14px;height:14px}
+  .drp-step.done .drp-step-dot,.drp-step.active .drp-step-dot{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 3px 8px var(--brand-ring)}
+  .drp-step-lbl{font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .drp-step.active .drp-step-lbl,.drp-step.done .drp-step-lbl{color:var(--ink)}
+  .drp-step-line{flex:1;height:2px;background:var(--line-2);margin:0 3px 18px;border-radius:2px;transition:.22s}
+  .drp-step-line.done{background:var(--brand)}
+  .drp-upload-btn{width:100%;background:var(--brand-softer);border:1.5px dashed var(--brand-ring);border-radius:13px;padding:13px 14px;display:flex;align-items:center;gap:12px;transition:.16s;cursor:pointer;margin-bottom:9px;text-align:left}
+  .drp-upload-btn:hover{background:var(--brand-soft);border-style:solid}
+  .drp-upload-btn:active{transform:scale(.98)}
+  .drp-upload-btn.done{background:var(--green-soft);border:1.5px solid rgba(22,163,74,.3)}
+  .drp-btn-ic{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 8px var(--brand-ring)}
+  .drp-btn-ic svg{width:19px;height:19px;color:#fff}
+  .drp-photo-thumb{width:38px;height:38px;border-radius:11px;object-fit:cover;flex-shrink:0;border:2px solid var(--green)}
+  .drp-btn-t{font-size:13px;font-weight:700}
+  .drp-btn-s{font-size:11.5px;color:var(--ink-3);font-weight:500;margin-top:2px}
+  .drp-start-btn{width:100%;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sh-brand);transition:.18s var(--ease);margin-top:4px}
+  .drp-start-btn:active{transform:translateY(1px) scale(.98)}
+  .drp-start-btn svg{width:16px;height:16px}
+  .drp-recent-item{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:11px;cursor:pointer;transition:.15s;margin:0 -8px}
+  .drp-recent-item:hover{background:var(--surface-2)}
+  .drp-recent-item:active{transform:scale(.98)}
+  .drp-recent-sep{height:1px;background:var(--line);margin:2px 0}
+  .drp-recent-thumb{width:40px;height:40px;border-radius:9px;object-fit:cover;flex-shrink:0;background:var(--surface-2);border:1px solid var(--line)}
+  .drp-recent-t{font-size:13px;font-weight:700;line-height:1.3}
+  .drp-recent-s{font-size:11.5px;color:var(--ink-3);font-weight:500;margin-top:2px}
+  .drp-recent-views{margin-left:auto;flex-shrink:0;font-size:11.5px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:3px}
+  .drp-recent-views svg{width:13px;height:13px}
+  .drp-empty{text-align:center;padding:20px 0;color:var(--ink-3);font-size:13px;font-weight:600}
+  .drp-view-all{width:100%;height:40px;border-radius:11px;border:1.5px solid var(--line-2);font-size:13px;font-weight:700;color:var(--brand);display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;transition:.15s}
+  .drp-view-all:hover{background:var(--brand-softer)}
+  .drp-view-all svg{width:13px;height:13px}
+  #home-hero-desktop{display:flex !important;align-items:stretch;background:linear-gradient(135deg,rgba(124,58,237,.07) 0%,rgba(255,255,255,.6) 100%);border-bottom:1.5px solid var(--line);overflow:hidden;flex-shrink:0;max-height:180px}
+  .hhd-img-area{width:120px;min-width:120px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(160deg,var(--brand-soft),rgba(180,160,255,.2));flex-shrink:0}
+  .hhd-img-area img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .hhd-emoji{font-size:72px;line-height:1;padding-bottom:8px;filter:drop-shadow(0 4px 12px rgba(124,58,237,.22))}
+  .hhd-info{flex:1;padding:22px;display:flex;flex-direction:column;justify-content:center}
+  .hhd-welcome{font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .hhd-name{font-family:var(--ff-serif);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:.005em;line-height:1.1;margin-bottom:5px}
+  .hhd-subtitle{font-size:12.5px;color:var(--ink-2);font-weight:500;line-height:1.5;margin-bottom:10px}
+  .hhd-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--ink-2);width:fit-content}
+  .hhd-badge svg{width:12px;height:12px;color:var(--brand)}
+  .dt-bar{display:flex !important;align-items:center;justify-content:space-between;padding:22px 22px 0;flex-shrink:0}
+  .dt-bar-title{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .dt-bar-btn{height:38px;padding:0 16px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;box-shadow:var(--sh-brand);transition:.16s}
+  .dt-bar-btn svg{width:15px;height:15px}
+  .dt-bar-btn:active{transform:scale(.97)}
+  #screen-home .app-header{display:none}
+  #screen-looks .app-header{display:none}
+  #screen-profile .app-header{display:none}
+  .home-pad{padding:18px 22px 40px}
+  .profile-pad{padding:8px 22px 40px;text-align:left}
+  .pf-avatar{margin-left:0}
+  .stat-row{display:none}
+  #screen-home .look-row{display:grid;grid-template-columns:repeat(4,1fr);overflow-x:visible;padding:0;margin:0 0 22px;gap:12px;scroll-snap-type:none}
+  #screen-home .look-row .look-card{flex:none;width:auto}
+  .look-card:hover{transform:scale(1.025);box-shadow:var(--sh-lg)}
+  #screen-looks .look-grid{grid-template-columns:repeat(4,1fr)}
+  #screen-looks .home-pad{padding:16px 22px 40px}
+  .section-head{margin:8px 0 14px}
+  .chips{margin-bottom:16px}
+  #screen-tryon .tryon-pad{max-width:560px;margin:0 auto}
+  #screen-tryon .stepper{max-width:560px;margin:0 auto}
+  #screen-result .result-pad{max-width:600px;margin:0 auto;padding:0 22px 60px}
+  .car-slide{flex:0 0 56%}
+  #screen-welcome{overflow:hidden}
+  .silk{display:none}
+  .welcome-inner{display:grid;grid-template-columns:1fr 400px;grid-template-rows:auto 1fr;height:100%;min-height:100%;padding:0}
+  .w-hero{grid-column:1;grid-row:1/3;margin:0;min-height:unset;background:linear-gradient(160deg,rgba(124,58,237,.10),rgba(180,160,255,.22));display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+  .w-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(124,58,237,.15),transparent 50%);pointer-events:none;z-index:1}
+  .w-hero-img{max-height:100%;height:100%;width:100%;object-fit:cover;object-position:top center;position:relative;z-index:0}
+  .w-hero-fallback{font-size:110px;margin-bottom:50px;position:relative;z-index:2;filter:drop-shadow(0 12px 24px rgba(124,58,237,.3))}
+  .w-top{grid-column:2;grid-row:1;text-align:left;padding:48px 40px 22px;background:var(--surface);border-left:1.5px solid var(--line)}
+  .w-logo{margin:0 0 18px 0;width:72px;height:72px;border-radius:18px}
+  .w-hi{font-size:16px}
+  .w-name{font-size:34px;margin-bottom:10px}
+  .w-sub{text-align:left;margin:0;max-width:100%}
+  .w-card{grid-column:2;grid-row:2;border-radius:0;box-shadow:none;margin:0;padding:22px 40px 40px;background:var(--surface);border-left:1.5px solid var(--line);overflow-y:auto}
+}
 @media(max-width:519px){
-
-  /* ── Spacing system ── */
-  :root{
-    --r-sm:10px; --r:13px; --r-lg:18px; --r-xl:22px;
-  }
-
-  /* ── App header ── */
+  :root{--r-sm:10px;--r:13px;--r-lg:18px;--r-xl:22px}
   .app-header{padding:max(10px,env(safe-area-inset-top)) 14px 10px}
   .hdr-btn{width:36px;height:36px;border-radius:11px}
   .hdr-btn svg{width:20px;height:20px}
   .hdr-brand-name{font-size:17px}
   .hdr-logo{width:29px;height:29px;border-radius:8px}
   .hdr-title{font-size:16px}
-
-  /* ── Home ── */
   .home-pad{padding:2px 14px 100px}
   .stat-row{gap:10px;margin-bottom:14px}
   .stat-card{padding:12px 13px;border-radius:14px;gap:10px}
@@ -497,17 +492,11 @@ input{font-family:inherit}
   .stat-lbl{font-size:11px;margin-top:2px}
   .new-btn{font-size:13.5px;border-radius:14px;gap:7px}
   .new-btn svg{width:17px;height:17px}
-
-  /* ── Chips ── */
   .chips{gap:7px;margin-bottom:14px}
   .chip{height:34px;padding:0 14px;border-radius:11px;font-size:13px}
-
-  /* ── Section heads ── */
   .section-head{margin:4px 0 10px}
   .section-title{font-size:16px}
   .see-all{font-size:12.5px}
-
-  /* ── Look cards ── */
   .look-row{gap:10px;margin-bottom:16px}
   .look-row .look-card{flex:0 0 54%}
   .look-grid{gap:10px}
@@ -517,17 +506,10 @@ input{font-family:inherit}
   .look-menu{width:27px;height:27px}
   .look-menu svg{width:15px;height:15px}
   .look-time{font-size:11.5px;left:10px;bottom:9px}
-
-  /* ── Bottom nav ── */
-  .bottom-nav{
-    left:10px;right:10px;bottom:calc(10px + var(--safe-b));
-    height:58px;border-radius:18px;
-  }
+  .bottom-nav{left:10px;right:10px;bottom:calc(10px + var(--safe-b));height:58px;border-radius:18px}
   .nav-i svg{width:20px;height:20px}
   .nav-i span{font-size:10px}
   .nav-i.active::before{top:8px;width:22px;height:2.5px}
-
-  /* ── Try-On screen ── */
   .tryon-pad{padding:0 14px 14px}
   .panel{padding:15px;margin-bottom:14px;border-radius:14px}
   .panel-title{font-size:15px;margin-bottom:12px}
@@ -543,17 +525,12 @@ input{font-family:inherit}
   .tryon-foot{padding:11px 14px calc(14px + var(--safe-b))}
   .gen-btn{height:52px;border-radius:15px;font-size:15.5px;gap:9px}
   .gen-btn .spark{width:19px;height:19px}
-
-  /* ── Stepper ── */
   .stepper{padding:4px 20px 16px}
   .step-dot{width:32px;height:32px;font-size:13px}
   .step-dot svg{width:16px;height:16px}
   .step-lbl{font-size:11.5px}
   .step-line{margin-bottom:20px}
-
-  /* ── Generating screen ── */
   .gen-ring-wrap{width:174px;height:174px;margin-bottom:24px}
-  .gen-ring{--r:87px}
   .gen-core{inset:22px}
   .gen-core svg{width:62px;height:62px}
   .gen-title{font-size:24px;margin-bottom:9px}
@@ -567,8 +544,6 @@ input{font-family:inherit}
   .gen-feat span{font-size:12px}
   .gen-safe{font-size:13px;gap:7px;margin-top:22px}
   .gen-safe svg{width:16px;height:16px}
-
-  /* ── Result screen ── */
   .result-pad{padding:0 14px 100px}
   .success-banner{padding:13px;border-radius:14px;gap:11px;margin-bottom:14px}
   .success-ic{width:36px;height:36px}
@@ -598,8 +573,6 @@ input{font-family:inherit}
   .saved-ic svg{width:18px;height:18px}
   .saved-t{font-size:13.5px}
   .saved-s{font-size:12px}
-
-  /* ── Profile screen ── */
   .profile-pad{padding:6px 14px 100px}
   .pf-avatar{width:92px;height:92px;font-size:38px;margin:10px auto 12px}
   .pf-name{font-size:19px}
@@ -610,8 +583,6 @@ input{font-family:inherit}
   .pf-item .ic svg{width:17px;height:17px}
   .pf-item .txt{font-size:14.5px}
   .pf-item .chev svg{width:16px;height:16px}
-
-  /* ── Welcome screen ── */
   .w-top{padding:10px 24px 0}
   .w-logo{width:68px;height:68px;border-radius:18px;margin-bottom:13px;font-size:28px}
   .w-hi{font-size:16px}
@@ -627,8 +598,6 @@ input{font-family:inherit}
   .btn-primary{height:52px;border-radius:15px;font-size:15.5px}
   .safe-note{font-size:12px;margin-top:12px}
   .powered{font-size:12px;padding:12px 0 6px}
-
-  /* ── Sheets & drawers ── */
   .sheet{padding:8px 18px calc(20px + var(--safe-b));border-radius:22px 22px 0 0}
   .sheet-title{font-size:18px}
   .sheet-sub{font-size:13px;margin:6px auto 16px}
@@ -645,11 +614,7 @@ input{font-family:inherit}
   .drawer-bname{font-size:16px}
   .drawer-i{padding:12px 10px;font-size:14.5px;border-radius:12px}
   .drawer-i svg{width:19px;height:19px}
-
-  /* ── Toast ── */
   #toast{bottom:calc(84px + var(--safe-b));font-size:13px;padding:11px 18px;border-radius:12px}
-
-  /* ── Empty state ── */
   .empty{padding:36px 24px}
   .empty-emoji{font-size:48px;margin-bottom:6px}
   .empty-t{font-size:16px}
@@ -660,1219 +625,1033 @@ input{font-family:inherit}
 </head>
 <body>
 <div id="page">
-<div id="app">
+<div id="app" class="pre-login">
 
-  <!-- ═══════════ LOADING ═══════════ -->
   <div id="loading">
     <div class="load-ring"></div>
     <div class="load-text">Loading your boutique…</div>
   </div>
 
-  <!-- ═══════════ WELCOME ═══════════ -->
-  <section class="screen" id="screen-welcome">
-    <div class="silk">
-      <svg viewBox="0 0 468 900" preserveAspectRatio="none">
-        <path d="M-40 180 C120 90 260 260 468 150 L468 420 C300 360 160 480 -40 400 Z" fill="rgba(255,255,255,.55)"/>
-        <path d="M-40 520 C140 440 300 600 520 500 L520 920 L-40 920 Z" fill="rgba(236,231,255,.45)"/>
-      </svg>
+  <nav id="desktop-sidebar">
+    <div class="ds-brand">
+      <div class="hdr-logo" id="ds-logo">B</div>
+      <div class="ds-brand-name" id="ds-brand-name">Boutique</div>
     </div>
-    <div class="welcome-inner">
-      <div class="w-top">
-        <div class="w-logo" id="w-logo">💎</div>
-        <div class="w-hi">Welcome to</div>
-        <div class="w-name" id="w-name">Boutique</div>
-        <div class="w-sub">Enter your mobile number to access your virtual try-on album</div>
-      </div>
-      <div class="w-hero" id="w-hero">
-        <div class="w-hero-fallback">👗</div>
-      </div>
-      <div class="w-card">
-        <div class="w-label">Mobile Number</div>
-        <div class="phone-row">
-          <div class="phone-cc">
-            <span class="flag">🇮🇳</span><span>+91</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <input id="phone-input" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="10"
-                 oninput="onPhoneInput(this)" onkeydown="if(event.key==='Enter')continuePhone()">
+    <div class="ds-nav">
+      <button class="ds-item active" id="ds-nav-home" onclick="goHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        Home
+      </button>
+      <button class="ds-item" id="ds-nav-tryon" onclick="goTryon()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.5L19 10l-5.3 1.5L12 17l-1.7-5.5L5 10l5.3-1.5z"/><circle cx="18.5" cy="5.5" r="1.3" fill="currentColor"/></svg>
+        Try-On
+      </button>
+      <button class="ds-item" id="ds-nav-looks" onclick="goLooks()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Looks
+      </button>
+      <button class="ds-item" id="ds-nav-profile" onclick="goProfile()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        Profile
+      </button>
+    </div>
+    <div class="ds-bottom">
+      <div class="ds-stat">
+        <div class="ds-stat-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 6.9 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
         </div>
-        <button class="btn-primary" id="phone-continue-btn" disabled onclick="continuePhone()">
-          <span>Continue</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-        <div class="safe-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          Your data is safe with us
+        <div>
+          <div class="ds-stat-n" id="ds-stat-count">0</div>
+          <div class="ds-stat-l">Looks Generated</div>
         </div>
-        <div class="powered">Powered by <a href="https://boutiquesaas.aasaitech.in" target="_blank" style="text-decoration:none"><span>Boutique</span><b>AI</b></a></div>
+      </div>
+      <button class="ds-new-btn" onclick="goTryon()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Try-On
+      </button>
+      <div class="ds-agent">
+        <div class="ds-agent-ic" id="ds-agent-ic">💎</div>
+        <div>
+          <div class="ds-agent-name" id="ds-agent-name-txt">Boutique</div>
+          <div class="ds-agent-sub">AI Virtual Try-On</div>
+        </div>
+        <div class="ds-agent-dot"></div>
       </div>
     </div>
-  </section>
+  </nav>
 
-  <!-- ═══════════ HOME ═══════════ -->
-  <section class="screen" id="screen-home">
-    <header class="app-header">
-      <button class="hdr-btn" onclick="openDrawer()" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-      <div class="hdr-brand">
-        <div class="hdr-logo" id="home-logo">B</div>
-        <div class="hdr-brand-name" id="home-name">Boutique</div>
+  <div id="main-area">
+
+    <section class="screen" id="screen-welcome">
+      <div class="silk">
+        <svg viewBox="0 0 468 900" preserveAspectRatio="none">
+          <path d="M-40 180 C120 90 260 260 468 150 L468 420 C300 360 160 480 -40 400 Z" fill="rgba(255,255,255,.55)"/>
+          <path d="M-40 520 C140 440 300 600 520 500 L520 920 L-40 920 Z" fill="rgba(236,231,255,.45)"/>
+        </svg>
       </div>
-      <button class="hdr-btn bell" onclick="showToast('No new notifications')" aria-label="Notifications">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-      </button>
-    </header>
-    <div class="screen-scroll">
-      <div class="home-pad">
-        <div class="stat-row">
-          <div class="stat-card">
-            <div class="stat-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 6.9 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+      <div class="welcome-inner">
+        <div class="w-top">
+          <div class="w-logo" id="w-logo">💎</div>
+          <div class="w-hi">Welcome to</div>
+          <div class="w-name" id="w-name">Boutique</div>
+          <div class="w-sub">Enter your mobile number to access your virtual try-on album</div>
+        </div>
+        <div class="w-hero" id="w-hero">
+          <div class="w-hero-fallback">👗</div>
+        </div>
+        <div class="w-card">
+          <div class="w-label">Mobile Number</div>
+          <div class="phone-row">
+            <div class="phone-cc">
+              <span class="flag">🇮🇳</span><span>+91</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div>
-              <div class="stat-num" id="stat-count">0</div>
-              <div class="stat-lbl">Looks Generated</div>
+            <input id="phone-input" type="tel" inputmode="numeric" placeholder="98765 43210" maxlength="10"
+                   oninput="onPhoneInput(this)" onkeydown="if(event.key==='Enter')continuePhone()">
+          </div>
+          <button class="btn-primary" id="phone-continue-btn" disabled onclick="continuePhone()">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="safe-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Your data is safe with us
+          </div>
+          <div class="powered">Powered by <a href="https://boutiquesaas.aasaitech.in" target="_blank" style="text-decoration:none"><span>Boutique</span><b>AI</b></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-home">
+      <header class="app-header">
+        <button class="hdr-btn" onclick="openDrawer()" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="hdr-brand">
+          <div class="hdr-logo" id="home-logo">B</div>
+          <div class="hdr-brand-name" id="home-name">Boutique</div>
+        </div>
+        <button class="hdr-btn bell" onclick="showToast('No new notifications')" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+      </header>
+      <div class="screen-scroll">
+        <div id="home-hero-desktop">
+          <div class="hhd-img-area" id="hhd-img-area"><span class="hhd-emoji">👗</span></div>
+          <div class="hhd-info">
+            <div class="hhd-welcome">Welcome to</div>
+            <div class="hhd-name" id="hhd-name">Boutique</div>
+            <div class="hhd-subtitle">Your personal AI-powered virtual try-on experience</div>
+            <div class="hhd-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <span id="hhd-mobile-num">Loading…</span>
             </div>
           </div>
-          <button class="new-btn" onclick="goTryon()">
+        </div>
+        <div class="home-pad">
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 6.9 18.2l1.9-5.8L4 8.8h6.1z"/></svg></div>
+              <div>
+                <div class="stat-num" id="stat-count">0</div>
+                <div class="stat-lbl">Looks Generated</div>
+              </div>
+            </div>
+            <button class="new-btn" onclick="goTryon()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Try-On
+            </button>
+          </div>
+          <div class="chips" id="home-chips">
+            <button class="chip active" onclick="setFilter('all',this)">All Looks</button>
+            <button class="chip" onclick="setFilter('today',this)">Today</button>
+            <button class="chip" onclick="setFilter('yesterday',this)">Yesterday</button>
+            <button class="chip" onclick="setFilter('week',this)">This Week</button>
+          </div>
+          <div id="home-album"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-looks">
+      <header class="app-header">
+        <div class="hdr-btn"></div>
+        <div class="hdr-title">My Looks</div>
+        <button class="hdr-btn" onclick="goTryon()" aria-label="New">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </header>
+      <div class="screen-scroll">
+        <div class="dt-bar">
+          <div class="dt-bar-title">My Looks</div>
+          <button class="dt-bar-btn" onclick="goTryon()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             New Try-On
           </button>
         </div>
-
-        <div class="chips" id="home-chips">
-          <button class="chip active" onclick="setFilter('all',this)">All Looks</button>
-          <button class="chip" onclick="setFilter('today',this)">Today</button>
-          <button class="chip" onclick="setFilter('yesterday',this)">Yesterday</button>
-          <button class="chip" onclick="setFilter('week',this)">This Week</button>
-        </div>
-
-        <div id="home-album"></div>
+        <div class="home-pad" id="looks-wrap"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══════════ LOOKS ═══════════ -->
-  <section class="screen" id="screen-looks">
-    <header class="app-header">
-      <div class="hdr-btn"></div>
-      <div class="hdr-title">My Looks</div>
-      <button class="hdr-btn" onclick="goTryon()" aria-label="New">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-    </header>
-    <div class="screen-scroll">
-      <div class="home-pad" id="looks-wrap"></div>
-    </div>
-  </section>
-
-  <!-- ═══════════ TRY-ON ═══════════ -->
-  <section class="screen" id="screen-tryon">
-    <header class="app-header">
-      <button class="hdr-btn" onclick="goHome()" aria-label="Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="hdr-title">New Try-On</div>
-      <button class="hdr-btn" onclick="showToast('Add a photo of yourself, then product photos to generate your look')" aria-label="Help">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
-      </button>
-    </header>
-
-    <div class="stepper" id="stepper-tryon"></div>
-
-    <div class="screen-scroll">
-      <div class="tryon-pad">
-        <div class="panel">
-          <div class="panel-title">Your Photo</div>
-          <div class="yourphoto">
-            <div class="yp-thumb" id="yp-thumb"><span>🤳</span></div>
-            <div>
-              <div class="yp-status ok" id="yp-status">
-                <span>No photo yet</span>
+    <section class="screen" id="screen-tryon">
+      <header class="app-header">
+        <button class="hdr-btn" onclick="goHome()" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="hdr-title">New Try-On</div>
+        <button class="hdr-btn" onclick="showToast('Add a photo of yourself, then product photos to generate your look')" aria-label="Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+        </button>
+      </header>
+      <div class="stepper" id="stepper-tryon"></div>
+      <div class="screen-scroll">
+        <div class="tryon-pad">
+          <div class="panel">
+            <div class="panel-title">Your Photo</div>
+            <div class="yourphoto">
+              <div class="yp-thumb" id="yp-thumb"><span>🤳</span></div>
+              <div>
+                <div class="yp-status ok" id="yp-status"><span>No photo yet</span></div>
+                <button class="yp-change" id="yp-change" onclick="openBaseModal('init')">
+                  <span>Add photo</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                </button>
               </div>
-              <button class="yp-change" id="yp-change" onclick="openBaseModal('init')">
-                <span>Add photo</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-              </button>
             </div>
           </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">Product Photos <span class="hint">Add up to 3</span></div>
-          <div class="prod-grid" id="prod-grid"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="tryon-foot">
-      <button class="gen-btn" id="gen-btn" disabled onclick="startGenerate()">
-        <svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg>
-        Generate Look
-      </button>
-    </div>
-  </section>
-
-  <!-- ═══════════ GENERATING ═══════════ -->
-  <section class="screen" id="screen-generating">
-    <header class="app-header">
-      <div class="hdr-btn"></div>
-      <div class="hdr-title">New Try-On</div>
-      <div class="hdr-btn"></div>
-    </header>
-    <div class="stepper" id="stepper-gen"></div>
-    <div class="gen-wrap">
-      <div class="gen-ring-wrap">
-        <div class="gen-ring-bg"></div>
-        <svg class="gen-ring" viewBox="0 0 212 212">
-          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/>
-          </linearGradient></defs>
-          <circle class="track" cx="106" cy="106" r="96"/>
-          <circle class="bar" id="gen-ring-bar" cx="106" cy="106" r="96"
-                  stroke-dasharray="603" stroke-dashoffset="603" transform="rotate(-90 106 106)"/>
-        </svg>
-        <div class="gen-core">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 6.6L20 10l-6.3 1.4L12 18l-1.7-6.6L4 10l6.3-1.4z" opacity=".95"/><path d="M19 3l.7 2.5L22 6l-2.3.5L19 9l-.7-2.5L16 6l2.3-.5z"/><path d="M6 15l.6 2.2L9 18l-2.4.5L6 21l-.6-2.5L3 18l2.4-.8z"/></svg>
-        </div>
-      </div>
-      <div class="gen-title">Generating your look…</div>
-      <div class="gen-sub">Please wait a moment while we prepare the perfect fit for you.</div>
-      <div class="gen-bar-row">
-        <div class="gen-bar"><div class="gen-bar-fill" id="gen-bar-fill"></div></div>
-        <div class="gen-pct" id="gen-pct">0%</div>
-      </div>
-      <div class="gen-feats">
-        <div class="gen-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><text x="12" y="15" font-size="7" font-weight="800" fill="currentColor" text-anchor="middle" stroke="none">AI</text><line x1="9" y1="2" x2="9" y2="5"/><line x1="15" y1="2" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/><line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/></svg>
-          <span>AI Processing</span>
-        </div>
-        <div class="gen-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.6 5L19 9.5 14.5 13l1 5.5L12 16l-3.5 2.5 1-5.5L5 9.5 10.4 8z"/><circle cx="18" cy="5" r="1.4" fill="currentColor"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/></svg>
-          <span>Smart Fit</span>
-        </div>
-        <div class="gen-feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.2 2.4 3.2-.5.7 3.2 2.9 1.5-1.6 2.8 1.6 2.8-2.9 1.5-.7 3.2-3.2-.5L12 22l-2.2-2.4-3.2.5-.7-3.2L3 14.9l1.6-2.8L3 9.3l2.9-1.5.7-3.2 3.2.5z"/><polyline points="9 12 11 14 15 10"/></svg>
-          <span>High Quality</span>
-        </div>
-      </div>
-      <div class="gen-safe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Your data is safe with us
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════ RESULT ═══════════ -->
-  <section class="screen" id="screen-result">
-    <header class="app-header">
-      <button class="hdr-btn" onclick="goHome()" aria-label="Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="hdr-title" id="result-title">Look Ready <span style="color:var(--amber)">✨</span></div>
-      <button class="hdr-btn" onclick="shareCurrent()" aria-label="Share" style="color:var(--brand)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-      </button>
-    </header>
-    <div class="screen-scroll">
-      <div class="result-pad">
-        <div class="success-banner" id="success-banner">
-          <div class="success-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <div>
-            <div class="success-t">Your look is ready!</div>
-            <div class="success-s">This look has been automatically saved to your album.</div>
+          <div class="panel">
+            <div class="panel-title">Product Photos <span class="hint">Add up to 3</span></div>
+            <div class="prod-grid" id="prod-grid"></div>
           </div>
         </div>
+      </div>
+      <div class="tryon-foot">
+        <button class="gen-btn" id="gen-btn" disabled onclick="startGenerate()">
+          <svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg>
+          Generate Look
+        </button>
+      </div>
+    </section>
 
-        <div class="carousel" id="result-carousel"></div>
-        <div class="car-dots" id="result-dots"></div>
-
-        <div class="detail-card">
-          <div class="detail-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg>
+    <section class="screen" id="screen-generating">
+      <header class="app-header">
+        <div class="hdr-btn"></div>
+        <div class="hdr-title">New Try-On</div>
+        <div class="hdr-btn"></div>
+      </header>
+      <div class="stepper" id="stepper-gen"></div>
+      <div class="gen-wrap">
+        <div class="gen-ring-wrap">
+          <div class="gen-ring-bg"></div>
+          <svg class="gen-ring" viewBox="0 0 212 212">
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/>
+            </linearGradient></defs>
+            <circle class="track" cx="106" cy="106" r="96"/>
+            <circle class="bar" id="gen-ring-bar" cx="106" cy="106" r="96"
+                    stroke-dasharray="603" stroke-dashoffset="603" transform="rotate(-90 106 106)"/>
+          </svg>
+          <div class="gen-core">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 6.6L20 10l-6.3 1.4L12 18l-1.7-6.6L4 10l6.3-1.4z" opacity=".95"/><path d="M19 3l.7 2.5L22 6l-2.3.5L19 9l-.7-2.5L16 6l2.3-.5z"/><path d="M6 15l.6 2.2L9 18l-2.4.5L6 21l-.6-2.5L3 18l2.4-.8z"/></svg>
           </div>
-          <div>
-            <div class="detail-t">Outfit Details</div>
-            <div class="detail-s" id="result-outfit">Virtual Try-On Look</div>
-          </div>
-          <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
         </div>
-
-        <div class="ask-title">What would you like to do?</div>
-        <div class="action-grid">
-          <button class="action a-regen" onclick="goTryon()">
-            <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg></div>
-            <span>Generate Again</span>
-          </button>
-          <button class="action a-dl" onclick="downloadCurrent()">
-            <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-            <span>Download</span>
-          </button>
-          <button class="action a-share" onclick="shareCurrent()">
-            <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></div>
-            <span>Share</span>
-          </button>
-          <button class="action a-fav" id="result-fav-action" onclick="toggleFavCurrent()">
-            <div class="action-ic"><svg id="result-fav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
-            <span>Favorite</span>
-          </button>
+        <div class="gen-title">Generating your look…</div>
+        <div class="gen-sub">Please wait a moment while we prepare the perfect fit for you.</div>
+        <div class="gen-bar-row">
+          <div class="gen-bar"><div class="gen-bar-fill" id="gen-bar-fill"></div></div>
+          <div class="gen-pct" id="gen-pct">0%</div>
         </div>
-
-        <div class="saved-card">
-          <div class="saved-ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <div class="gen-feats">
+          <div class="gen-feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><text x="12" y="15" font-size="7" font-weight="800" fill="currentColor" text-anchor="middle" stroke="none">AI</text><line x1="9" y1="2" x2="9" y2="5"/><line x1="15" y1="2" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/><line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/></svg>
+            <span>AI Processing</span>
           </div>
-          <div>
-            <div class="saved-t">Saved to Album Automatically</div>
-            <div class="saved-s">You can view all your looks in the Looks section.</div>
+          <div class="gen-feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.6 5L19 9.5 14.5 13l1 5.5L12 16l-3.5 2.5 1-5.5L5 9.5 10.4 8z"/><circle cx="18" cy="5" r="1.4" fill="currentColor"/><circle cx="6" cy="18" r="1.2" fill="currentColor"/></svg>
+            <span>Smart Fit</span>
           </div>
-          <div class="chev" onclick="goLooks()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="gen-feat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.2 2.4 3.2-.5.7 3.2 2.9 1.5-1.6 2.8 1.6 2.8-2.9 1.5-.7 3.2-3.2-.5L12 22l-2.2-2.4-3.2.5-.7-3.2L3 14.9l1.6-2.8L3 9.3l2.9-1.5.7-3.2 3.2.5z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>High Quality</span>
+          </div>
+        </div>
+        <div class="gen-safe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Your data is safe with us
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══════════ PROFILE ═══════════ -->
-  <section class="screen" id="screen-profile">
-    <header class="app-header">
-      <div class="hdr-btn"></div>
-      <div class="hdr-title">Profile</div>
-      <div class="hdr-btn"></div>
-    </header>
-    <div class="screen-scroll">
-      <div class="profile-pad">
-        <div class="pf-avatar" id="pf-avatar"><span>🤳</span></div>
-        <div class="pf-name" id="pf-bizname">Boutique</div>
-        <div class="pf-num" id="pf-num">+91 ••••• •••••</div>
-        <div class="pf-list">
-          <div class="pf-item" onclick="openBaseModal('change')">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-            <div class="txt">Your Photo</div>
+    <section class="screen" id="screen-result">
+      <header class="app-header">
+        <button class="hdr-btn" onclick="goHome()" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="hdr-title" id="result-title">Look Ready <span style="color:var(--amber)">✨</span></div>
+        <button class="hdr-btn" onclick="shareCurrent()" aria-label="Share" style="color:var(--brand)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+      </header>
+      <div class="screen-scroll">
+        <div class="result-pad">
+          <div class="success-banner" id="success-banner">
+            <div class="success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div>
+              <div class="success-t">Your look is ready!</div>
+              <div class="success-s">This look has been automatically saved to your album.</div>
+            </div>
+          </div>
+          <div class="carousel" id="result-carousel"></div>
+          <div class="car-dots" id="result-dots"></div>
+          <div class="detail-card">
+            <div class="detail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></svg></div>
+            <div>
+              <div class="detail-t">Outfit Details</div>
+              <div class="detail-s" id="result-outfit">Virtual Try-On Look</div>
+            </div>
             <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
-          <div class="pf-item" onclick="goLooks()">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-            <div class="txt">My Looks Album</div>
-            <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="ask-title">What would you like to do?</div>
+          <div class="action-grid">
+            <button class="action a-regen" onclick="goTryon()">
+              <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg></div>
+              <span>Generate Again</span>
+            </button>
+            <button class="action a-dl" onclick="downloadCurrent()">
+              <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <span>Download</span>
+            </button>
+            <button class="action a-share" onclick="shareCurrent()">
+              <div class="action-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></div>
+              <span>Share</span>
+            </button>
+            <button class="action a-fav" id="result-fav-action" onclick="toggleFavCurrent()">
+              <div class="action-ic"><svg id="result-fav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+              <span>Favorite</span>
+            </button>
           </div>
-          <div class="pf-item danger" onclick="signOut()">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
-            <div class="txt">Sign Out</div>
-            <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="saved-card">
+            <div class="saved-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <div>
+              <div class="saved-t">Saved to Album Automatically</div>
+              <div class="saved-s">You can view all your looks in the Looks section.</div>
+            </div>
+            <div class="chev" onclick="goLooks()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
           </div>
         </div>
-        <div class="powered" style="margin-top:30px">Powered by <a href="https://boutiquesaas.aasaitech.in" target="_blank" style="text-decoration:none"><span>Boutique</span><b>AI</b></a></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ═══════════ BOTTOM NAV ═══════════ -->
-  <nav class="bottom-nav" id="bottom-nav">
-    <button class="nav-i active" id="nav-home" onclick="goHome()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="nav-i" id="nav-tryon" onclick="goTryon()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.5L19 10l-5.3 1.5L12 17l-1.7-5.5L5 10l5.3-1.5z"/><circle cx="18.5" cy="5.5" r="1.3" fill="currentColor"/></svg>
-      <span>Try-On</span>
-    </button>
-    <button class="nav-i" id="nav-looks" onclick="goLooks()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Looks</span>
-    </button>
-    <button class="nav-i" id="nav-profile" onclick="goProfile()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span>Profile</span>
-    </button>
-  </nav>
-
-  <!-- ═══════════ BASE PHOTO SHEET ═══════════ -->
-  <div class="sheet-overlay" id="base-overlay" onclick="if(event.target===this)cancelBase()">
-    <div class="sheet">
-      <div class="sheet-grip"></div>
-      <div class="sheet-title">📸 Add Your Photo</div>
-      <div class="sheet-sub">Upload a clear full-body or half-body photo to try on outfits virtually.</div>
-      <div class="upload-zone" id="base-upload-zone" onclick="document.getElementById('base-file-input').click()">
-        <div class="upload-ic">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
+    <section class="screen" id="screen-profile">
+      <header class="app-header">
+        <div class="hdr-btn"></div>
+        <div class="hdr-title">Profile</div>
+        <div class="hdr-btn"></div>
+      </header>
+      <div class="screen-scroll">
+        <div class="dt-bar">
+          <div class="dt-bar-title">Profile</div>
         </div>
-        <div class="upload-txt">Tap to upload your photo</div>
-        <div class="upload-hint">JPG or PNG · good lighting works best</div>
+        <div class="profile-pad">
+          <div class="pf-avatar" id="pf-avatar"><span>🤳</span></div>
+          <div class="pf-name" id="pf-bizname">Boutique</div>
+          <div class="pf-num" id="pf-num">+91 ••••• •••••</div>
+          <div class="pf-list">
+            <div class="pf-item" onclick="openBaseModal('change')">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div class="txt">Your Photo</div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </div>
+            <div class="pf-item" onclick="goLooks()">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+              <div class="txt">My Looks Album</div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </div>
+            <div class="pf-item danger" onclick="signOut()">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+              <div class="txt">Sign Out</div>
+              <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </div>
+          </div>
+          <div class="powered" style="margin-top:30px">Powered by <a href="https://boutiquesaas.aasaitech.in" target="_blank" style="text-decoration:none"><span>Boutique</span><b>AI</b></a></div>
+        </div>
       </div>
-      <div id="base-preview-wrap">
-        <img id="base-preview-img" src="" alt="">
-        <div class="base-preview-name" id="base-preview-name">photo.jpg</div>
+    </section>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-i active" id="nav-home" onclick="goHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-i" id="nav-tryon" onclick="goTryon()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.5L19 10l-5.3 1.5L12 17l-1.7-5.5L5 10l5.3-1.5z"/><circle cx="18.5" cy="5.5" r="1.3" fill="currentColor"/></svg>
+        <span>Try-On</span>
+      </button>
+      <button class="nav-i" id="nav-looks" onclick="goLooks()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Looks</span>
+      </button>
+      <button class="nav-i" id="nav-profile" onclick="goProfile()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <div class="sheet-overlay" id="base-overlay" onclick="if(event.target===this)cancelBase()">
+      <div class="sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-title">📸 Add Your Photo</div>
+        <div class="sheet-sub">Upload a clear full-body or half-body photo to try on outfits virtually.</div>
+        <div class="upload-zone" id="base-upload-zone" onclick="document.getElementById('base-file-input').click()">
+          <div class="upload-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg></div>
+          <div class="upload-txt">Tap to upload your photo</div>
+          <div class="upload-hint">JPG or PNG · good lighting works best</div>
+        </div>
+        <div id="base-preview-wrap">
+          <img id="base-preview-img" src="" alt="">
+          <div class="base-preview-name" id="base-preview-name">photo.jpg</div>
+        </div>
+        <button class="btn-primary" id="base-submit-btn" disabled onclick="submitBasePhoto()">Use This Photo ✓</button>
+        <button class="base-cancel" id="base-cancel-btn" onclick="cancelBase()">Maybe later</button>
       </div>
-      <button class="btn-primary" id="base-submit-btn" disabled onclick="submitBasePhoto()">Use This Photo ✓</button>
-      <button class="base-cancel" id="base-cancel-btn" onclick="cancelBase()">Maybe later</button>
     </div>
+
+    <div class="drawer-overlay" id="drawer-overlay" onclick="if(event.target===this)closeDrawer()">
+      <div class="drawer">
+        <div class="drawer-brand">
+          <div class="hdr-logo" id="drawer-logo">B</div>
+          <div>
+            <div class="drawer-bname" id="drawer-name">Boutique</div>
+            <div class="drawer-tag">AI Virtual Try-On</div>
+          </div>
+        </div>
+        <button class="drawer-i" onclick="closeDrawer();goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg> Home
+        </button>
+        <button class="drawer-i" onclick="closeDrawer();goTryon()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.5L19 10l-5.3 1.5L12 17l-1.7-5.5L5 10l5.3-1.5z"/></svg> New Try-On
+        </button>
+        <button class="drawer-i" onclick="closeDrawer();goLooks()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> My Looks
+        </button>
+        <button class="drawer-i" onclick="closeDrawer();openBaseModal('change')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Change Your Photo
+        </button>
+        <button class="drawer-i danger" onclick="closeDrawer();signOut()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign Out
+        </button>
+      </div>
+    </div>
+
+    <div class="as-overlay" id="as-overlay" onclick="if(event.target===this)closeActionSheet()">
+      <div class="as">
+        <div class="sheet-grip"></div>
+        <button class="as-i" onclick="asView()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View Look</button>
+        <button class="as-i" onclick="asDownload()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</button>
+        <button class="as-i" onclick="asShare()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg> Share</button>
+        <button class="as-i danger" onclick="asDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg> Remove</button>
+      </div>
+    </div>
+
   </div>
 
-  <!-- ═══════════ MENU DRAWER ═══════════ -->
-  <div class="drawer-overlay" id="drawer-overlay" onclick="if(event.target===this)closeDrawer()">
-    <div class="drawer">
-      <div class="drawer-brand">
-        <div class="hdr-logo" id="drawer-logo">B</div>
+  <aside id="desktop-right-panel">
+    <div class="drp-section">
+      <div class="drp-title">Create New Try-On</div>
+      <div class="drp-stepper" id="drp-stepper">
+        <div class="drp-step active">
+          <div class="drp-step-dot">1</div>
+          <div class="drp-step-lbl">Your Photo</div>
+        </div>
+        <div class="drp-step-line"></div>
+        <div class="drp-step">
+          <div class="drp-step-dot">2</div>
+          <div class="drp-step-lbl">Products</div>
+        </div>
+        <div class="drp-step-line"></div>
+        <div class="drp-step">
+          <div class="drp-step-dot">3</div>
+          <div class="drp-step-lbl">Generate</div>
+        </div>
+      </div>
+      <button class="drp-upload-btn" id="drp-photo-btn" onclick="openBaseModal('init')">
+        <div class="drp-btn-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
         <div>
-          <div class="drawer-bname" id="drawer-name">Boutique</div>
-          <div class="drawer-tag">AI Virtual Try-On</div>
+          <div class="drp-btn-t">Upload Your Photo</div>
+          <div class="drp-btn-s">Take or choose a selfie</div>
         </div>
-      </div>
-      <button class="drawer-i" onclick="closeDrawer();goHome()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg> Home
       </button>
-      <button class="drawer-i" onclick="closeDrawer();goTryon()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.5L19 10l-5.3 1.5L12 17l-1.7-5.5L5 10l5.3-1.5z"/></svg> New Try-On
+      <button class="drp-upload-btn" onclick="goTryon()">
+        <div class="drp-btn-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h1.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+        </div>
+        <div>
+          <div class="drp-btn-t">Upload Product Photos</div>
+          <div class="drp-btn-s">Add up to 3 items</div>
+        </div>
       </button>
-      <button class="drawer-i" onclick="closeDrawer();goLooks()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> My Looks
-      </button>
-      <button class="drawer-i" onclick="closeDrawer();openBaseModal('change')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Change Your Photo
-      </button>
-      <button class="drawer-i danger" onclick="closeDrawer();signOut()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign Out
+      <button class="drp-start-btn" onclick="goTryon()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 6.6L20 10l-6.3 1.4L12 18l-1.7-6.6L4 10l6.3-1.4z" opacity=".95"/></svg>
+        Start New Try-On
       </button>
     </div>
-  </div>
-
-  <!-- ═══════════ CARD ACTION SHEET ═══════════ -->
-  <div class="as-overlay" id="as-overlay" onclick="if(event.target===this)closeActionSheet()">
-    <div class="as">
-      <div class="sheet-grip"></div>
-      <button class="as-i" onclick="asView()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View Look</button>
-      <button class="as-i" onclick="asDownload()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download</button>
-      <button class="as-i" onclick="asShare()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg> Share</button>
-      <button class="as-i danger" onclick="asDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg> Remove</button>
+    <div class="drp-section">
+      <div class="drp-title">Recent Try-Ons</div>
+      <div id="drp-recent"><div class="drp-empty">No looks yet. Create your first!</div></div>
+      <button class="drp-view-all" onclick="goLooks()">
+        View All Looks
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
-  </div>
+  </aside>
 
-</div><!-- /#app -->
+</div>
 <div id="page-badge">✦ <span>BoutiqueAI</span> · Virtual Try-On</div>
-</div><!-- /#page -->
+</div>
 
-<!-- Fullscreen viewer -->
 <div id="viewer" onclick="closeViewer()">
   <button id="viewer-close" onclick="closeViewer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   <img id="viewer-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
-<!-- Hidden file inputs -->
 <input type="file" id="base-file-input" accept="image/*" style="display:none" onchange="onBaseFileSelected(this)">
 <input type="file" id="product-file-input" accept="image/*" style="display:none" onchange="onProductFileSelected(this)">
-
-<!-- Toast -->
 <div id="toast"></div>
 
 <script>
-/* ═══════════════════════════════════════════════════════
-   CONFIG  (unchanged — same backend contract)
-═══════════════════════════════════════════════════════ */
 const API            = 'https://ekbg3nf6b6vr6i3ssxxni3g6ia0jwcwm.lambda-url.ap-southeast-2.on.aws'
 const SUBDOMAIN_BASE = 'boutiquesaas.aasaitech.in'
 const CLIENT_MAX_PX  = 1024
 
-/* ═══════════════════════════════════════════════════════
-   STATE
-═══════════════════════════════════════════════════════ */
-let agentConfig      = null
-let mobile           = null
-let sessionId        = null
-let hasBaseImage     = false
-let baseImageUrl     = null
-let styleProfile     = null
+let agentConfig=null,mobile=null,sessionId=null,hasBaseImage=false,baseImageUrl=null,styleProfile=null
+let albumItems=[],currentFilter='all',currentScreen='welcome'
+let productFiles=[],baseFileSelected=null,isGenerating=false,isSubmittingBase=false,baseModalContext='init'
+let currentResult=null,actionSheetId=null,favSet=new Set(),toastTimer=null,genCreeper=null
 
-let albumItems       = []     // [{id, result_url, product_image_url, product_image_urls, is_combo, created_at}]
-let currentFilter    = 'all'
-let currentScreen    = 'welcome'
-
-let productFiles     = []     // [{file, base64}]
-let baseFileSelected = null
-let isGenerating     = false
-let isSubmittingBase = false
-let baseModalContext = 'init'
-
-let currentResult    = null   // item shown on result screen
-let actionSheetId    = null   // item id for the card action sheet
-let favSet           = new Set()
-let toastTimer       = null
-let genCreeper       = null
-
-/* ═══════════════════════════════════════════════════════
-   SLUG RESOLUTION
-═══════════════════════════════════════════════════════ */
 function getSlug(){
-  const h = window.location.hostname
-  const p = new URLSearchParams(location.search)
-  if (p.get('slug'))  return { slug:p.get('slug'),  mode:'slug' }
-  if (p.get('agent')) return { slug:p.get('agent'), mode:'slug' }
-  if (h.endsWith('.' + SUBDOMAIN_BASE)) return { slug:h.replace('.'+SUBDOMAIN_BASE,''), mode:'slug' }
-  if (h === 'localhost' || h.endsWith('.pages.dev')) return { slug:p.get('slug') || 'demo', mode:'slug' }
-  return { domain:h, mode:'domain' }
+  const h=window.location.hostname,p=new URLSearchParams(location.search)
+  if(p.get('slug'))  return{slug:p.get('slug'),mode:'slug'}
+  if(p.get('agent')) return{slug:p.get('agent'),mode:'slug'}
+  if(h.endsWith('.'+SUBDOMAIN_BASE)) return{slug:h.replace('.'+SUBDOMAIN_BASE,''),mode:'slug'}
+  if(h==='localhost'||h.endsWith('.pages.dev')) return{slug:p.get('slug')||'demo',mode:'slug'}
+  return{domain:h,mode:'domain'}
 }
 
-/* ═══════════════════════════════════════════════════════
-   BOOT
-═══════════════════════════════════════════════════════ */
 async function boot(){
-  const ref = getSlug()
-  const url = ref.mode === 'slug'
-    ? `${API}/public/agent/${ref.slug}`
-    : `${API}/public/agent/by-domain?domain=${encodeURIComponent(ref.domain)}`
-
-  const fetchWithTimeout = (u, opts={}, ms=10000) => {
-    const ctrl = new AbortController()
-    const timer = setTimeout(()=>ctrl.abort(), ms)
-    return fetch(u, { ...opts, signal:ctrl.signal }).finally(()=>clearTimeout(timer))
+  const ref=getSlug()
+  const url=ref.mode==='slug'?`${API}/public/agent/${ref.slug}`:`${API}/public/agent/by-domain?domain=${encodeURIComponent(ref.domain)}`
+  const fetchWithTimeout=(u,opts={},ms=10000)=>{
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),ms)
+    return fetch(u,{...opts,signal:ctrl.signal}).finally(()=>clearTimeout(timer))
   }
-
   try{
-    const res  = await fetchWithTimeout(url)
-    const json = await res.json()
-    if (!json.success || !json.data) throw new Error(json.error || 'Agent not found')
-    agentConfig = json.data
-
-    const stored = localStorage.getItem('ba_agent_id')
-    if (stored && stored !== String(agentConfig._id)){
-      localStorage.removeItem('ba_mobile')
-      localStorage.removeItem('ba_agent_id')
-    }
-    applyBranding(agentConfig)
-    loadFavs()
+    const res=await fetchWithTimeout(url),json=await res.json()
+    if(!json.success||!json.data) throw new Error(json.error||'Agent not found')
+    agentConfig=json.data
+    const stored=localStorage.getItem('ba_agent_id')
+    if(stored&&stored!==String(agentConfig._id)){localStorage.removeItem('ba_mobile');localStorage.removeItem('ba_agent_id')}
+    applyBranding(agentConfig);loadFavs()
     qs('#loading').classList.add('hidden')
     restoreOrWelcome()
   }catch(err){
     qs('#loading').classList.add('hidden')
-    const msg = err.name === 'AbortError' ? 'Request timed out' : err.message
-    showToast('Could not load boutique: ' + msg)
-    agentConfig = { _id:'demo', agent_name:'BoutiqueAI', business_name:'My Boutique', brand_color:'#7C3AED', category:'mixed' }
-    applyBranding(agentConfig)
-    loadFavs()
-    showScreen('welcome')
+    const msg=err.name==='AbortError'?'Request timed out':err.message
+    showToast('Could not load boutique: '+msg)
+    agentConfig={_id:'demo',agent_name:'BoutiqueAI',business_name:'My Boutique',brand_color:'#7C3AED',category:'mixed'}
+    applyBranding(agentConfig);loadFavs();showScreen('welcome')
   }
 }
 
 function applyBranding(a){
-  const color = a.brand_color || '#7C3AED'
-  document.documentElement.style.setProperty('--brand', color)
-  const rgb = hexToRgb(color)
-  if (rgb){
-    document.documentElement.style.setProperty('--brand-soft',  `rgba(${rgb.r},${rgb.g},${rgb.b},.10)`)
+  const color=a.brand_color||'#7C3AED'
+  document.documentElement.style.setProperty('--brand',color)
+  const rgb=hexToRgb(color)
+  if(rgb){
+    document.documentElement.style.setProperty('--brand-soft',`rgba(${rgb.r},${rgb.g},${rgb.b},.10)`)
     document.documentElement.style.setProperty('--brand-softer',`rgba(${rgb.r},${rgb.g},${rgb.b},.06)`)
-    document.documentElement.style.setProperty('--brand-ring',  `rgba(${rgb.r},${rgb.g},${rgb.b},.24)`)
-    document.documentElement.style.setProperty('--brand-2', darken(color, 22))
-    document.documentElement.style.setProperty('--sh-brand', `0 12px 28px rgba(${rgb.r},${rgb.g},${rgb.b},.32)`)
-    const tm = qs('meta[name=theme-color]'); if (tm) tm.setAttribute('content', color)
+    document.documentElement.style.setProperty('--brand-ring',`rgba(${rgb.r},${rgb.g},${rgb.b},.24)`)
+    document.documentElement.style.setProperty('--brand-2',darken(color,22))
+    document.documentElement.style.setProperty('--sh-brand',`0 12px 28px rgba(${rgb.r},${rgb.g},${rgb.b},.32)`)
+    const tm=qs('meta[name=theme-color]');if(tm)tm.setAttribute('content',color)
   }
-
-  const biz  = a.business_name || a.agent_name || 'Boutique'
-  const name = a.agent_name || biz
-  document.title = `${name} — Virtual Try-On`
-
-  // Welcome
-  qs('#w-name').textContent = biz
-  setLogo('#w-logo', a, '💎')
-  // hero image (optional agent field; degrades gracefully)
-  const hero = a.hero_image_url || a.welcome_image_url || null
-  if (hero){
-    qs('#w-hero').innerHTML = `<img class="w-hero-img" src="${escAttr(hero)}" alt="" onerror="this.parentElement.innerHTML='<div class=&quot;w-hero-fallback&quot;>👗</div>'">`
+  const biz=a.business_name||a.agent_name||'Boutique',name=a.agent_name||biz
+  document.title=`${name} — Virtual Try-On`
+  qs('#w-name').textContent=biz
+  setLogo('#w-logo',a,'💎')
+  const hero=a.hero_image_url||a.welcome_image_url||null
+  if(hero){
+    qs('#w-hero').innerHTML=`<img class="w-hero-img" src="${escAttr(hero)}" alt="" onerror="this.parentElement.innerHTML='<div class=&quot;w-hero-fallback&quot;>👗</div>'">`
   }
-
-  // Home + drawer + profile
-  qs('#home-name').textContent  = name
-  qs('#drawer-name').textContent = name
-  qs('#pf-bizname').textContent = biz
-  setLogo('#home-logo', a, (name[0]||'B').toUpperCase())
-  setLogo('#drawer-logo', a, (name[0]||'B').toUpperCase())
+  qs('#home-name').textContent=name
+  qs('#drawer-name').textContent=name
+  qs('#pf-bizname').textContent=biz
+  setLogo('#home-logo',a,(name[0]||'B').toUpperCase())
+  setLogo('#drawer-logo',a,(name[0]||'B').toUpperCase())
+  setLogo('#ds-logo',a,(name[0]||'B').toUpperCase())
+  setLogo('#ds-agent-ic',a,'💎')
+  const dbn=qs('#ds-brand-name');if(dbn)dbn.textContent=name
+  const dan=qs('#ds-agent-name-txt');if(dan)dan.textContent=biz
+  const hhdName=qs('#hhd-name');if(hhdName)hhdName.textContent=biz
+  if(hero){
+    const area=qs('#hhd-img-area')
+    if(area)area.innerHTML=`<img src="${escAttr(hero)}" alt="" onerror="this.parentElement.innerHTML='<span class=&quot;hhd-emoji&quot;>👗</span>'">`
+  }
 }
 
-function setLogo(sel, a, fallback){
-  const el = qs(sel)
-  if (a.logo_url) el.innerHTML = `<img src="${escAttr(a.logo_url)}" alt="">`
-  else el.textContent = fallback
+function setLogo(sel,a,fallback){
+  const el=qs(sel);if(!el)return
+  if(a.logo_url)el.innerHTML=`<img src="${escAttr(a.logo_url)}" alt="">`
+  else el.textContent=fallback
 }
 
-/* ═══════════════════════════════════════════════════════
-   SESSION RESTORE / WELCOME
-═══════════════════════════════════════════════════════ */
 async function restoreOrWelcome(){
-  const saved = localStorage.getItem('ba_mobile')
-  if (saved){
-    mobile = saved
+  const saved=localStorage.getItem('ba_mobile')
+  if(saved){
+    mobile=saved
     try{
-      const res  = await fetch(`${API}/public/customer/identify`, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ agent_id:agentConfig._id, mobile })
-      })
-      const json = await res.json()
-      if (json.success && json.data){
-        hasBaseImage = json.data.has_base_image || false
-        baseImageUrl = json.data.base_image_url || null
-        styleProfile = json.data.style_profile || null
-      }
-    }catch(e){ console.warn('[restore identify]', e.message) }
-    initDashboard(false)
-    return
+      const res=await fetch(`${API}/public/customer/identify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:agentConfig._id,mobile})})
+      const json=await res.json()
+      if(json.success&&json.data){hasBaseImage=json.data.has_base_image||false;baseImageUrl=json.data.base_image_url||null;styleProfile=json.data.style_profile||null}
+    }catch(e){console.warn('[restore identify]',e.message)}
+    initDashboard(false);return
   }
   showScreen('welcome')
 }
 
 function onPhoneInput(el){
-  el.value = el.value.replace(/\D/g,'').slice(0,10)
-  qs('#phone-continue-btn').disabled = el.value.length < 10
+  el.value=el.value.replace(/\D/g,'').slice(0,10)
+  qs('#phone-continue-btn').disabled=el.value.length<10
 }
 
 async function continuePhone(){
-  const raw = qs('#phone-input').value.replace(/\D/g,'').slice(-10)
-  if (raw.length < 10) return
-  mobile = raw
-  const btn = qs('#phone-continue-btn')
-  btn.disabled = true
-  btn.querySelector('span').textContent = 'Checking…'
+  const raw=qs('#phone-input').value.replace(/\D/g,'').slice(-10)
+  if(raw.length<10)return
+  mobile=raw
+  const btn=qs('#phone-continue-btn')
+  btn.disabled=true;btn.querySelector('span').textContent='Checking…'
   try{
-    const res  = await fetch(`${API}/public/customer/identify`, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ agent_id:agentConfig._id, mobile })
-    })
-    const json = await res.json()
-    if (json.success && json.data){
-      hasBaseImage = json.data.has_base_image
-      baseImageUrl = json.data.base_image_url
-      styleProfile = json.data.style_profile
-    }
-  }catch(e){ console.warn('[identify]', e.message) }
-
-  localStorage.setItem('ba_mobile', mobile)
-  localStorage.setItem('ba_agent_id', agentConfig._id)
-  btn.querySelector('span').textContent = 'Continue'
+    const res=await fetch(`${API}/public/customer/identify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:agentConfig._id,mobile})})
+    const json=await res.json()
+    if(json.success&&json.data){hasBaseImage=json.data.has_base_image;baseImageUrl=json.data.base_image_url;styleProfile=json.data.style_profile}
+  }catch(e){console.warn('[identify]',e.message)}
+  localStorage.setItem('ba_mobile',mobile);localStorage.setItem('ba_agent_id',agentConfig._id)
+  btn.querySelector('span').textContent='Continue'
   initDashboard(true)
 }
 
 async function initDashboard(freshLogin){
-  sessionId = genId()
-  goHome()
-  renderHome()
+  sessionId=genId()
+  goHome();renderHome()
   await loadAlbum()
-  renderHome()
-  renderProfile()
-  if (freshLogin && !hasBaseImage){
-    setTimeout(()=>openBaseModal('init'), 450)
-  }
+  renderHome();renderProfile();renderRightPanel()
+  if(freshLogin&&!hasBaseImage) setTimeout(()=>openBaseModal('init'),450)
 }
 
 function signOut(){
-  if (!confirm('Sign out? You will need to re-enter your mobile number.')) return
-  localStorage.removeItem('ba_mobile')
-  localStorage.removeItem('ba_agent_id')
-  mobile=null; hasBaseImage=false; baseImageUrl=null; styleProfile=null; albumItems=[]
-  qs('#phone-input').value=''
-  qs('#phone-continue-btn').disabled=true
+  if(!confirm('Sign out? You will need to re-enter your mobile number.'))return
+  localStorage.removeItem('ba_mobile');localStorage.removeItem('ba_agent_id')
+  mobile=null;hasBaseImage=false;baseImageUrl=null;styleProfile=null;albumItems=[]
+  qs('#phone-input').value='';qs('#phone-continue-btn').disabled=true
   showScreen('welcome')
 }
 
-/* ═══════════════════════════════════════════════════════
-   SCREEN ROUTING
-═══════════════════════════════════════════════════════ */
-const TAB_SCREENS = ['home','looks','profile']
+const TAB_SCREENS=['home','looks','profile']
 function showScreen(name){
-  currentScreen = name
+  currentScreen=name
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'))
   qs('#screen-'+name).classList.add('active')
-  const nav = qs('#bottom-nav')
-  if (TAB_SCREENS.includes(name)){
+  const nav=qs('#bottom-nav')
+  const preLogin=name==='welcome'
+  qs('#app').classList.toggle('pre-login',preLogin)
+  const hideRp=preLogin||['tryon','generating'].includes(name)
+  const rp=qs('#desktop-right-panel');if(rp)rp.classList.toggle('rp-hidden',hideRp)
+  if(TAB_SCREENS.includes(name)){
     nav.classList.add('show')
     document.querySelectorAll('.nav-i').forEach(n=>n.classList.remove('active'))
     qs('#nav-'+name)?.classList.add('active')
-  } else {
-    nav.classList.remove('show')
-  }
-  const sc = qs('#screen-'+name+' .screen-scroll'); if (sc) sc.scrollTop=0
+  }else{nav.classList.remove('show')}
+  updateDesktopNav(name)
+  const sc=qs('#screen-'+name+' .screen-scroll');if(sc)sc.scrollTop=0
 }
-function goHome(){ showScreen('home') }
-function goLooks(){ renderLooks(); showScreen('looks') }
-function goProfile(){ renderProfile(); showScreen('profile') }
-function goTryon(){
-  productFiles = []
-  renderProductGrid()
-  updateTryonPhoto()
-  renderStepper()
-  updateGenBtn()
-  showScreen('tryon')
+function updateDesktopNav(name){
+  document.querySelectorAll('.ds-item').forEach(i=>i.classList.remove('active'))
+  const map={home:'ds-nav-home',looks:'ds-nav-looks',tryon:'ds-nav-tryon',profile:'ds-nav-profile',result:'ds-nav-home',generating:'ds-nav-tryon'}
+  const t=map[name];if(t)qs('#'+t)?.classList.add('active')
 }
+function goHome(){showScreen('home')}
+function goLooks(){renderLooks();showScreen('looks')}
+function goProfile(){renderProfile();showScreen('profile')}
+function goTryon(){productFiles=[];renderProductGrid();updateTryonPhoto();renderStepper();updateGenBtn();showScreen('tryon')}
 
-/* ═══════════════════════════════════════════════════════
-   ALBUM
-═══════════════════════════════════════════════════════ */
 async function loadAlbum(){
-  if (!agentConfig || !mobile) return
+  if(!agentConfig||!mobile)return
   try{
-    const res  = await fetch(`${API}/public/album?agent_id=${agentConfig._id}&mobile=${encodeURIComponent(mobile)}`)
-    const json = await res.json()
-    if (json.success && json.data?.tryons){
-      albumItems = json.data.tryons.map(t=>({
-        id:t.id, result_url:t.result_url,
-        product_image_url:t.product_image_url||null,
-        product_image_urls:t.product_image_urls||null,
-        is_combo:t.is_combo||false, created_at:t.created_at,
-      }))
-      albumItems.sort((a,b)=> new Date(b.created_at) - new Date(a.created_at))
+    const res=await fetch(`${API}/public/album?agent_id=${agentConfig._id}&mobile=${encodeURIComponent(mobile)}`)
+    const json=await res.json()
+    if(json.success&&json.data?.tryons){
+      albumItems=json.data.tryons.map(t=>({id:t.id,result_url:t.result_url,product_image_url:t.product_image_url||null,product_image_urls:t.product_image_urls||null,is_combo:t.is_combo||false,created_at:t.created_at}))
+      albumItems.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))
     }
-  }catch(e){ console.warn('[loadAlbum]', e.message) }
+  }catch(e){console.warn('[loadAlbum]',e.message)}
 }
 
 function dayLabel(dateStr){
-  const d=new Date(dateStr), now=new Date()
-  const y=new Date(now); y.setDate(now.getDate()-1)
-  if (d.toDateString()===now.toDateString()) return 'Today'
-  if (d.toDateString()===y.toDateString())   return 'Yesterday'
+  const d=new Date(dateStr),now=new Date(),y=new Date(now);y.setDate(now.getDate()-1)
+  if(d.toDateString()===now.toDateString())return'Today'
+  if(d.toDateString()===y.toDateString())return'Yesterday'
   return d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})
 }
-function timeOf(dateStr){
-  return new Date(dateStr).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true})
-}
+function timeOf(dateStr){return new Date(dateStr).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true})}
 function filterItems(items){
-  if (currentFilter==='all') return items
+  if(currentFilter==='all')return items
   const now=new Date()
   return items.filter(it=>{
     const d=new Date(it.created_at)
-    if (currentFilter==='today')     return d.toDateString()===now.toDateString()
-    if (currentFilter==='yesterday'){ const y=new Date(now); y.setDate(now.getDate()-1); return d.toDateString()===y.toDateString() }
-    if (currentFilter==='week'){ const w=new Date(now); w.setDate(now.getDate()-7); return d>=w }
+    if(currentFilter==='today')return d.toDateString()===now.toDateString()
+    if(currentFilter==='yesterday'){const y=new Date(now);y.setDate(now.getDate()-1);return d.toDateString()===y.toDateString()}
+    if(currentFilter==='week'){const w=new Date(now);w.setDate(now.getDate()-7);return d>=w}
     return true
   })
 }
 
-function lookCard(item, i, scroll){
-  const safeId  = escAttr(item.id||'')
-  const safeUrl = escAttr(item.result_url||'')
-  return `
-    <div class="look-card" style="animation:fadeUp .3s ${i*45}ms both" onclick="openResult('${safeId}',false)">
-      <img class="look-card-img" src="${safeUrl}" alt="" loading="lazy" onerror="this.style.opacity='.3'">
-      <div class="look-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>LOOK</div>
-      <button class="look-menu" onclick="event.stopPropagation();openActionSheet('${safeId}')" aria-label="Options">
-        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
-      </button>
-      <div class="look-time">${timeOf(item.created_at)}</div>
-    </div>`
-}
-
-function renderHome(){
-  qs('#stat-count').textContent = albumItems.length
-
-  const wrap = qs('#home-album')
-  const items = filterItems(albumItems)
-
-  if (!items.length){
-    wrap.innerHTML = emptyState()
-    return
-  }
-
-  // group by day, preserve order
-  const order=[], groups={}
-  items.forEach(it=>{
-    const l=dayLabel(it.created_at)
-    if (!groups[l]){ groups[l]=[]; order.push(l) }
-    groups[l].push(it)
-  })
-
-  let html=''
-  order.forEach(label=>{
-    const day=groups[label]
-    html += `<div class="section-head">
-      <div class="section-title">${escHtml(label)}</div>
-      <button class="see-all" onclick="goLooks()">See all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg></button>
-    </div>`
-    html += `<div class="look-row">` + day.map((it,i)=>lookCard(it,i,true)).join('') + `</div>`
-  })
-  wrap.innerHTML = html
-}
-
-function renderLooks(){
-  const wrap = qs('#looks-wrap')
-  if (!albumItems.length){ wrap.innerHTML = emptyState(); return }
-  wrap.innerHTML = `<div class="look-grid">` + albumItems.map((it,i)=>lookCard(it,i,false)).join('') + `</div>`
-}
-
-function emptyState(){
-  return `<div class="empty">
-    <div class="empty-emoji">👗</div>
-    <div class="empty-t">No looks yet</div>
-    <div class="empty-s">Upload a product photo to see how it looks on you instantly.</div>
-    <button class="empty-cta" onclick="goTryon()">+ Create your first look</button>
+function lookCard(item,i,scroll){
+  const safeId=escAttr(item.id||''),safeUrl=escAttr(item.result_url||'')
+  return`<div class="look-card" style="animation:fadeUp .3s ${i*45}ms both" onclick="openResult('${safeId}',false)">
+    <img class="look-card-img" src="${safeUrl}" alt="" loading="lazy" onerror="this.style.opacity='.3'">
+    <div class="look-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>LOOK</div>
+    <button class="look-menu" onclick="event.stopPropagation();openActionSheet('${safeId}')" aria-label="Options">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+    </button>
+    <div class="look-time">${timeOf(item.created_at)}</div>
   </div>`
 }
 
-function setFilter(f, el){
-  currentFilter=f
-  document.querySelectorAll('#home-chips .chip').forEach(c=>c.classList.remove('active'))
-  el.classList.add('active')
-  renderHome()
+function renderHome(){
+  qs('#stat-count').textContent=albumItems.length
+  const dsStat=qs('#ds-stat-count');if(dsStat)dsStat.textContent=albumItems.length
+  const wrap=qs('#home-album'),items=filterItems(albumItems)
+  if(!items.length){wrap.innerHTML=emptyState();return}
+  const order=[],groups={}
+  items.forEach(it=>{const l=dayLabel(it.created_at);if(!groups[l]){groups[l]=[];order.push(l)}groups[l].push(it)})
+  let html=''
+  order.forEach(label=>{
+    const day=groups[label]
+    html+=`<div class="section-head"><div class="section-title">${escHtml(label)}</div><button class="see-all" onclick="goLooks()">See all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg></button></div>`
+    html+=`<div class="look-row">`+day.map((it,i)=>lookCard(it,i,true)).join('')+`</div>`
+  })
+  wrap.innerHTML=html
 }
 
-/* ═══════════════════════════════════════════════════════
-   PROFILE
-═══════════════════════════════════════════════════════ */
+function renderLooks(){
+  const wrap=qs('#looks-wrap')
+  if(!albumItems.length){wrap.innerHTML=emptyState();return}
+  wrap.innerHTML=`<div class="look-grid">`+albumItems.map((it,i)=>lookCard(it,i,false)).join('')+`</div>`
+}
+
+function emptyState(){
+  return`<div class="empty"><div class="empty-emoji">👗</div><div class="empty-t">No looks yet</div><div class="empty-s">Upload a product photo to see how it looks on you instantly.</div><button class="empty-cta" onclick="goTryon()">+ Create your first look</button></div>`
+}
+
+function setFilter(f,el){currentFilter=f;document.querySelectorAll('#home-chips .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderHome()}
+
+function renderRightPanel(){
+  const dsStat=qs('#ds-stat-count');if(dsStat)dsStat.textContent=albumItems.length
+  updateRightPanelStepper()
+  const photoBtn=qs('#drp-photo-btn')
+  if(photoBtn){
+    if(hasBaseImage&&baseImageUrl){
+      photoBtn.classList.add('done')
+      photoBtn.innerHTML=`<img src="${escAttr(baseImageUrl)}" class="drp-photo-thumb" alt="" onerror="this.style.opacity='.3'"><div><div class="drp-btn-t">Photo Added ✓</div><div class="drp-btn-s">Tap to change your photo</div></div>`
+      photoBtn.onclick=()=>openBaseModal('change')
+    }else{
+      photoBtn.classList.remove('done')
+      photoBtn.innerHTML=`<div class="drp-btn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><div class="drp-btn-t">Upload Your Photo</div><div class="drp-btn-s">Take or choose a selfie</div></div>`
+      photoBtn.onclick=()=>openBaseModal('init')
+    }
+  }
+  const list=qs('#drp-recent');if(!list)return
+  const recent=albumItems.slice(0,5)
+  if(!recent.length){list.innerHTML=`<div class="drp-empty">No looks yet. Create your first!</div>`;return}
+  list.innerHTML=recent.map(item=>`
+    <div class="drp-recent-item" onclick="openResult('${escAttr(item.id)}',false)">
+      <img class="drp-recent-thumb" src="${escAttr(item.result_url)}" alt="" onerror="this.style.opacity='.3'" loading="lazy">
+      <div>
+        <div class="drp-recent-t">${item.is_combo?'Combo Look':'Virtual Try-On'}</div>
+        <div class="drp-recent-s">${escHtml(timeOf(item.created_at))} · ${escHtml(dayLabel(item.created_at))}</div>
+      </div>
+      <div class="drp-recent-views"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 1</div>
+    </div>`).join('')
+}
+
+function updateRightPanelStepper(){
+  const stpr=qs('#drp-stepper');if(!stpr)return
+  const photoDone=hasBaseImage
+  const check=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`
+  stpr.innerHTML=`
+    <div class="drp-step ${photoDone?'done':'active'}"><div class="drp-step-dot">${photoDone?check:'1'}</div><div class="drp-step-lbl">Your Photo</div></div>
+    <div class="drp-step-line ${photoDone?'done':''}"></div>
+    <div class="drp-step"><div class="drp-step-dot">2</div><div class="drp-step-lbl">Products</div></div>
+    <div class="drp-step-line"></div>
+    <div class="drp-step"><div class="drp-step-dot">3</div><div class="drp-step-lbl">Generate</div></div>`
+}
+
 function renderProfile(){
-  const av = qs('#pf-avatar')
-  if (hasBaseImage && baseImageUrl) av.innerHTML = `<img src="${escAttr(baseImageUrl)}" alt="">`
-  else av.innerHTML = `<span>🤳</span>`
-  qs('#pf-num').textContent = mobile ? `+91 ${mobile.slice(0,5)} ${mobile.slice(5)}` : '+91 ••••• •••••'
+  const av=qs('#pf-avatar')
+  if(hasBaseImage&&baseImageUrl)av.innerHTML=`<img src="${escAttr(baseImageUrl)}" alt="">`;else av.innerHTML=`<span>🤳</span>`
+  qs('#pf-num').textContent=mobile?`+91 ${mobile.slice(0,5)} ${mobile.slice(5)}`:`+91 ••••• •••••`
+  const hhdNum=qs('#hhd-mobile-num');if(hhdNum)hhdNum.textContent=mobile?`+91 ${mobile.slice(0,5)} ${mobile.slice(5)}`:'Logged in'
 }
 
-/* ═══════════════════════════════════════════════════════
-   MENU DRAWER + ACTION SHEET
-═══════════════════════════════════════════════════════ */
-function openDrawer(){ qs('#drawer-overlay').classList.add('show') }
-function closeDrawer(){ qs('#drawer-overlay').classList.remove('show') }
+function openDrawer(){if(window.innerWidth>=520)return;qs('#drawer-overlay').classList.add('show')}
+function closeDrawer(){qs('#drawer-overlay').classList.remove('show')}
+function openActionSheet(id){actionSheetId=id;qs('#as-overlay').classList.add('show')}
+function closeActionSheet(){qs('#as-overlay').classList.remove('show')}
+function asView(){const id=actionSheetId;closeActionSheet();openResult(id,false)}
+function asDownload(){const it=albumItems.find(i=>i.id===actionSheetId);closeActionSheet();if(it)downloadTryon(it.id,it.result_url)}
+function asShare(){const it=albumItems.find(i=>i.id===actionSheetId);closeActionSheet();if(it)shareItem(it)}
+function asDelete(){const id=actionSheetId;closeActionSheet();deleteTryon(id)}
 
-function openActionSheet(id){ actionSheetId=id; qs('#as-overlay').classList.add('show') }
-function closeActionSheet(){ qs('#as-overlay').classList.remove('show') }
-function asView(){ const id=actionSheetId; closeActionSheet(); openResult(id,false) }
-function asDownload(){ const it=albumItems.find(i=>i.id===actionSheetId); closeActionSheet(); if(it) downloadTryon(it.id, it.result_url) }
-function asShare(){ const it=albumItems.find(i=>i.id===actionSheetId); closeActionSheet(); if(it) shareItem(it) }
-function asDelete(){ const id=actionSheetId; closeActionSheet(); deleteTryon(id) }
-
-/* ═══════════════════════════════════════════════════════
-   STEPPER
-═══════════════════════════════════════════════════════ */
 function stepperHTML(){
-  const photoDone = hasBaseImage
-  const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`
-  return `
-    <div class="step ${photoDone?'done':'active'}"><div class="step-dot">${photoDone?check:'1'}</div><div class="step-lbl">Your Photo</div></div>
+  const photoDone=hasBaseImage,check=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`
+  return`<div class="step ${photoDone?'done':'active'}"><div class="step-dot">${photoDone?check:'1'}</div><div class="step-lbl">Your Photo</div></div>
     <div class="step-line ${photoDone?'done':''}"></div>
     <div class="step active"><div class="step-dot">2</div><div class="step-lbl">Product Photos</div></div>
     <div class="step-line"></div>
     <div class="step"><div class="step-dot">3</div><div class="step-lbl">Generate</div></div>`
 }
-function renderStepper(){
-  qs('#stepper-tryon').innerHTML = stepperHTML()
-  qs('#stepper-gen').innerHTML   = stepperHTML()
-}
+function renderStepper(){qs('#stepper-tryon').innerHTML=stepperHTML();qs('#stepper-gen').innerHTML=stepperHTML()}
 
-/* ═══════════════════════════════════════════════════════
-   YOUR PHOTO (tryon screen card)
-═══════════════════════════════════════════════════════ */
 function updateTryonPhoto(){
-  const thumb=qs('#yp-thumb'), status=qs('#yp-status'), change=qs('#yp-change')
-  if (hasBaseImage && baseImageUrl){
-    thumb.innerHTML = `<img src="${escAttr(baseImageUrl)}" alt="">`
-    status.innerHTML = `<span>Photo uploaded</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`
-    change.querySelector('span').textContent='Change photo'
-    change.onclick = ()=>openBaseModal('change')
-  } else {
-    thumb.innerHTML = `<span>🤳</span>`
-    status.innerHTML = `<span style="color:var(--ink-3)">No photo yet</span>`
-    change.querySelector('span').textContent='Add photo'
-    change.onclick = ()=>openBaseModal('init')
+  const thumb=qs('#yp-thumb'),status=qs('#yp-status'),change=qs('#yp-change')
+  if(hasBaseImage&&baseImageUrl){
+    thumb.innerHTML=`<img src="${escAttr(baseImageUrl)}" alt="">`;
+    status.innerHTML=`<span>Photo uploaded</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`
+    change.querySelector('span').textContent='Change photo';change.onclick=()=>openBaseModal('change')
+  }else{
+    thumb.innerHTML=`<span>🤳</span>`
+    status.innerHTML=`<span style="color:var(--ink-3)">No photo yet</span>`
+    change.querySelector('span').textContent='Add photo';change.onclick=()=>openBaseModal('init')
   }
 }
 
-/* ═══════════════════════════════════════════════════════
-   BASE PHOTO SHEET
-═══════════════════════════════════════════════════════ */
 function openBaseModal(context){
-  baseModalContext = context
-  baseFileSelected = null
-  const zone=qs('#base-upload-zone'), wrap=qs('#base-preview-wrap')
-  if (hasBaseImage && baseImageUrl){
-    qs('#base-preview-img').src = baseImageUrl
-    qs('#base-preview-name').textContent = 'Current photo — tap below to replace'
-    wrap.style.display='flex'
-    zone.querySelector('.upload-txt').textContent = 'Tap to replace your photo'
-  } else {
-    wrap.style.display='none'
-    zone.querySelector('.upload-txt').textContent = 'Tap to upload your photo'
-  }
-  zone.style.display='flex'
-  qs('#base-submit-btn').disabled = true
-  qs('#base-submit-btn').textContent='Use This Photo ✓'
-  qs('#base-cancel-btn').style.display = (context==='init' && !hasBaseImage) ? 'none' : 'block'
+  baseModalContext=context;baseFileSelected=null
+  const zone=qs('#base-upload-zone'),wrap=qs('#base-preview-wrap')
+  if(hasBaseImage&&baseImageUrl){
+    qs('#base-preview-img').src=baseImageUrl;qs('#base-preview-name').textContent='Current photo — tap below to replace'
+    wrap.style.display='flex';zone.querySelector('.upload-txt').textContent='Tap to replace your photo'
+  }else{wrap.style.display='none';zone.querySelector('.upload-txt').textContent='Tap to upload your photo'}
+  zone.style.display='flex';qs('#base-submit-btn').disabled=true;qs('#base-submit-btn').textContent='Use This Photo ✓'
+  qs('#base-cancel-btn').style.display=(context==='init'&&!hasBaseImage)?'none':'block'
   qs('#base-overlay').classList.add('show')
 }
-function cancelBase(){ qs('#base-overlay').classList.remove('show'); baseFileSelected=null }
+function cancelBase(){qs('#base-overlay').classList.remove('show');baseFileSelected=null}
 
 function onBaseFileSelected(input){
-  const file=input.files[0]; if(!file) return
-  input.value=''
+  const file=input.files[0];if(!file)return;input.value=''
   const reader=new FileReader()
-  reader.onload=e=>{
-    baseFileSelected={ file, base64:e.target.result }
-    qs('#base-preview-img').src=e.target.result
-    qs('#base-preview-name').textContent=file.name
-    qs('#base-upload-zone').style.display='none'
-    qs('#base-preview-wrap').style.display='flex'
-    qs('#base-submit-btn').disabled=false
-  }
+  reader.onload=e=>{baseFileSelected={file,base64:e.target.result};qs('#base-preview-img').src=e.target.result;qs('#base-preview-name').textContent=file.name;qs('#base-upload-zone').style.display='none';qs('#base-preview-wrap').style.display='flex';qs('#base-submit-btn').disabled=false}
   reader.readAsDataURL(file)
 }
 
 async function submitBasePhoto(){
-  if (!baseFileSelected || isSubmittingBase) return
-  isSubmittingBase=true
-  qs('#base-submit-btn').disabled=true
-  qs('#base-submit-btn').textContent='Uploading…'
+  if(!baseFileSelected||isSubmittingBase)return
+  isSubmittingBase=true;qs('#base-submit-btn').disabled=true;qs('#base-submit-btn').textContent='Uploading…'
   try{
-    const presignRes  = await fetch(`${API}/public/upload/presign`, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ session_id:sessionId, content_type:baseFileSelected.file.type||'image/jpeg' })
-    })
-    const presignJson = await presignRes.json()
-    if (!presignJson.success) throw new Error(presignJson.error || 'Presign failed')
-    const { upload_url, public_url } = presignJson.data
-
-    const buf = await resizeImageFile(baseFileSelected.file, CLIENT_MAX_PX)
-    await fetch(upload_url, { method:'PUT', body:buf, headers:{'Content-Type':baseFileSelected.file.type||'image/jpeg'} })
-
-    const saveRes  = await fetch(`${API}/public/customer/base-image`, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ agent_id:agentConfig._id, mobile, base_image_url:public_url })
-    })
-    const saveJson = await saveRes.json()
-    if (saveJson.success){
-      hasBaseImage=true; baseImageUrl=public_url
-      styleProfile = saveJson.data?.style_profile || null
-      updateTryonPhoto(); renderStepper(); renderProfile(); updateGenBtn()
-      cancelBase()
-      showToast('Photo saved! ✓')
+    const presignRes=await fetch(`${API}/public/upload/presign`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,content_type:baseFileSelected.file.type||'image/jpeg'})})
+    const presignJson=await presignRes.json()
+    if(!presignJson.success)throw new Error(presignJson.error||'Presign failed')
+    const{upload_url,public_url}=presignJson.data
+    const buf=await resizeImageFile(baseFileSelected.file,CLIENT_MAX_PX)
+    await fetch(upload_url,{method:'PUT',body:buf,headers:{'Content-Type':baseFileSelected.file.type||'image/jpeg'}})
+    const saveRes=await fetch(`${API}/public/customer/base-image`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:agentConfig._id,mobile,base_image_url:public_url})})
+    const saveJson=await saveRes.json()
+    if(saveJson.success){
+      hasBaseImage=true;baseImageUrl=public_url;styleProfile=saveJson.data?.style_profile||null
+      updateTryonPhoto();renderStepper();renderProfile();updateGenBtn();renderRightPanel()
+      cancelBase();showToast('Photo saved! ✓')
     }
-  }catch(e){
-    console.error('[submitBase]', e.message)
-    showToast('Upload failed: ' + e.message)
-  }finally{
-    isSubmittingBase=false
-    qs('#base-submit-btn').disabled=false
-    qs('#base-submit-btn').textContent='Use This Photo ✓'
-  }
+  }catch(e){console.error('[submitBase]',e.message);showToast('Upload failed: '+e.message)}
+  finally{isSubmittingBase=false;qs('#base-submit-btn').disabled=false;qs('#base-submit-btn').textContent='Use This Photo ✓'}
 }
 
-/* ═══════════════════════════════════════════════════════
-   PRODUCT PHOTOS (tryon screen)
-═══════════════════════════════════════════════════════ */
 function onProductFileSelected(input){
-  const file=input.files[0]
-  if (!file || productFiles.length>=3){ input.value=''; return }
-  input.value=''
+  const file=input.files[0];if(!file||productFiles.length>=3){input.value='';return};input.value=''
   const reader=new FileReader()
-  reader.onload=e=>{ productFiles.push({ file, base64:e.target.result }); renderProductGrid(); updateGenBtn() }
+  reader.onload=e=>{productFiles.push({file,base64:e.target.result});renderProductGrid();updateGenBtn()}
   reader.readAsDataURL(file)
 }
 function renderProductGrid(){
   const grid=qs('#prod-grid')
-  let html = productFiles.map((p,i)=>`
-    <div class="prod-slot filled">
-      <img src="${escAttr(p.base64)}" alt="">
-      <button class="prod-remove" onclick="removeProduct(${i})" aria-label="Remove">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>`).join('')
-  const remaining = 3 - productFiles.length
-  for (let i=0;i<Math.max(remaining,0);i++){
-    html += `
-      <div class="prod-slot add" onclick="document.getElementById('product-file-input').click()">
-        <div class="prod-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-        <div class="prod-add-lbl">Add photo</div>
-      </div>`
-  }
-  grid.innerHTML = html
+  let html=productFiles.map((p,i)=>`<div class="prod-slot filled"><img src="${escAttr(p.base64)}" alt=""><button class="prod-remove" onclick="removeProduct(${i})" aria-label="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>`).join('')
+  const remaining=3-productFiles.length
+  for(let i=0;i<Math.max(remaining,0);i++)html+=`<div class="prod-slot add" onclick="document.getElementById('product-file-input').click()"><div class="prod-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div class="prod-add-lbl">Add photo</div></div>`
+  grid.innerHTML=html
 }
-function removeProduct(i){ productFiles.splice(i,1); renderProductGrid(); updateGenBtn() }
-function updateGenBtn(){ qs('#gen-btn').disabled = !hasBaseImage || productFiles.length===0 || isGenerating }
+function removeProduct(i){productFiles.splice(i,1);renderProductGrid();updateGenBtn()}
+function updateGenBtn(){qs('#gen-btn').disabled=!hasBaseImage||productFiles.length===0||isGenerating}
 
-/* ═══════════════════════════════════════════════════════
-   GENERATE  (same enqueue + poll logic)
-═══════════════════════════════════════════════════════ */
 async function startGenerate(){
-  if (isGenerating || !hasBaseImage || productFiles.length===0) return
-  isGenerating=true
-  updateGenBtn()
-  showScreen('generating')
-  startGenCreeper()
-
+  if(isGenerating||!hasBaseImage||productFiles.length===0)return
+  isGenerating=true;updateGenBtn();showScreen('generating');startGenCreeper()
   try{
-    // 1. upload products
     const productUrls=[]
-    for (const pf of productFiles){
-      const ctype = pf.file.type || 'image/jpeg'
-      const pr = await fetch(`${API}/public/upload/presign`, {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ session_id:sessionId, content_type:ctype })
-      })
-      const prj = await pr.json()
-      if (!prj.success) throw new Error('Presign failed')
-      const buf = await resizeImageFile(pf.file, CLIENT_MAX_PX)
-      await fetch(prj.data.upload_url, { method:'PUT', body:buf, headers:{'Content-Type':ctype} })
+    for(const pf of productFiles){
+      const ctype=pf.file.type||'image/jpeg'
+      const pr=await fetch(`${API}/public/upload/presign`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,content_type:ctype})})
+      const prj=await pr.json();if(!prj.success)throw new Error('Presign failed')
+      const buf=await resizeImageFile(pf.file,CLIENT_MAX_PX)
+      await fetch(prj.data.upload_url,{method:'PUT',body:buf,headers:{'Content-Type':ctype}})
       productUrls.push(prj.data.public_url)
     }
-
-    // 2. enqueue
-    const res = await fetch(`${API}/public/tryon`, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ agent_id:agentConfig._id, mobile, session_id:sessionId, product_image_urls:productUrls })
-    })
-    const json = await res.json()
-    if (!json.success) throw new Error(json.error || 'Failed to queue try-on')
-
-    let result_url, itemId
-    if (json.data?.status==='completed' && json.data?.result_url){
-      result_url = json.data.result_url
-      itemId     = json.data.tryon_id || ('sync_'+Date.now())
-    } else {
-      const jobId = json.data?.job_id
-      if (!jobId) throw new Error('No job ID returned')
-      result_url = await pollForResult(jobId)
-      itemId     = jobId
-    }
-
+    const res=await fetch(`${API}/public/tryon`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:agentConfig._id,mobile,session_id:sessionId,product_image_urls:productUrls})})
+    const json=await res.json();if(!json.success)throw new Error(json.error||'Failed to queue try-on')
+    let result_url,itemId
+    if(json.data?.status==='completed'&&json.data?.result_url){result_url=json.data.result_url;itemId=json.data.tryon_id||('sync_'+Date.now())}
+    else{const jobId=json.data?.job_id;if(!jobId)throw new Error('No job ID returned');result_url=await pollForResult(jobId);itemId=jobId}
     stopGenCreeper(true)
-
-    const newItem = {
-      id:itemId, result_url,
-      product_image_url:productUrls[0],
-      product_image_urls:productUrls,
-      is_combo:productUrls.length>1,
-      created_at:new Date().toISOString(),
-    }
-    albumItems.unshift(newItem)
-    renderHome()
+    const newItem={id:itemId,result_url,product_image_url:productUrls[0],product_image_urls:productUrls,is_combo:productUrls.length>1,created_at:new Date().toISOString()}
+    albumItems.unshift(newItem);renderHome();renderRightPanel()
     showToast('Your look is ready! ✨')
-    await new Promise(r=>setTimeout(r,400))
-    openResult(itemId, true)
-
-  }catch(e){
-    console.error('[generate]', e.message)
-    stopGenCreeper(false)
-    showToast('Failed: ' + e.message)
-    showScreen('tryon')
-  }finally{
-    isGenerating=false
-    updateGenBtn()
-  }
+    await new Promise(r=>setTimeout(r,400));openResult(itemId,true)
+  }catch(e){console.error('[generate]',e.message);stopGenCreeper(false);showToast('Failed: '+e.message);showScreen('tryon')}
+  finally{isGenerating=false;updateGenBtn()}
 }
 
-// progress creeper: animate ring + bar up to 92% while waiting, snap to 100% on success
 function startGenCreeper(){
-  let p=0
-  setGenProgress(0)
-  genCreeper = setInterval(()=>{
-    const inc = p<55 ? 2.4 : p<80 ? 1.1 : 0.4
-    p = Math.min(92, p+inc)
-    setGenProgress(p)
-  }, 280)
+  let p=0;setGenProgress(0)
+  genCreeper=setInterval(()=>{const inc=p<55?2.4:p<80?1.1:0.4;p=Math.min(92,p+inc);setGenProgress(p)},280)
 }
-function stopGenCreeper(success){
-  if (genCreeper){ clearInterval(genCreeper); genCreeper=null }
-  if (success) setGenProgress(100)
-}
+function stopGenCreeper(success){if(genCreeper){clearInterval(genCreeper);genCreeper=null};if(success)setGenProgress(100)}
 function setGenProgress(p){
-  p = Math.round(p)
-  qs('#gen-pct').textContent = p+'%'
-  qs('#gen-bar-fill').style.width = p+'%'
-  const circ = 603 // 2*pi*96
-  qs('#gen-ring-bar').setAttribute('stroke-dashoffset', circ - (circ*p/100))
+  p=Math.round(p);qs('#gen-pct').textContent=p+'%';qs('#gen-bar-fill').style.width=p+'%'
+  const circ=603;qs('#gen-ring-bar').setAttribute('stroke-dashoffset',circ-(circ*p/100))
 }
 
-// poll /public/tryon/status/:job_id every 4s
 function pollForResult(jobId){
   return new Promise((resolve,reject)=>{
-    const POLL=4000, MAX=3*60*1000, started=Date.now()
+    const POLL=4000,MAX=3*60*1000,started=Date.now()
     const timer=setInterval(async()=>{
       try{
-        if (Date.now()-started > MAX){ clearInterval(timer); reject(new Error('Try-on timed out — please try again')); return }
-        const res=await fetch(`${API}/public/tryon/status/${jobId}`)
-        const json=await res.json()
-        if (!json.success) return
-        const { status, result_url, error }=json.data
-        if (status==='completed' && result_url){ clearInterval(timer); resolve(result_url) }
-        else if (status==='failed'){ clearInterval(timer); reject(new Error(error||'Try-on generation failed — please try again')) }
-      }catch(err){ console.warn('[poll] retry', err.message) }
-    }, POLL)
+        if(Date.now()-started>MAX){clearInterval(timer);reject(new Error('Try-on timed out — please try again'));return}
+        const res=await fetch(`${API}/public/tryon/status/${jobId}`),json=await res.json()
+        if(!json.success)return
+        const{status,result_url,error}=json.data
+        if(status==='completed'&&result_url){clearInterval(timer);resolve(result_url)}
+        else if(status==='failed'){clearInterval(timer);reject(new Error(error||'Try-on generation failed — please try again'))}
+      }catch(err){console.warn('[poll] retry',err.message)}
+    },POLL)
   })
 }
 
-/* ═══════════════════════════════════════════════════════
-   RESULT SCREEN
-═══════════════════════════════════════════════════════ */
-function openResult(id, justGenerated){
-  const item = albumItems.find(i=>i.id===id)
-  if (!item){ showToast('Look not found'); return }
-  currentResult = item
-
-  // banner + title
-  qs('#success-banner').style.display = justGenerated ? 'flex' : 'none'
-  qs('#result-title').innerHTML = justGenerated ? 'Look Ready <span style="color:var(--amber)">✨</span>' : 'Your Look'
-
-  // outfit text (no specific field from backend → honest generic)
-  const n = (item.product_image_urls?.length) || (item.product_image_url?1:0) || 0
-  qs('#result-outfit').textContent = n>1 ? `AI Virtual Try-On · ${n} items combined` : 'AI Virtual Try-On Look'
-
-  // carousel slides = result + product images
-  const slides=[{url:item.result_url, look:true}]
-  const prods = item.product_image_urls || (item.product_image_url?[item.product_image_url]:[])
-  prods.forEach(u=>slides.push({url:u, look:false}))
-
+function openResult(id,justGenerated){
+  const item=albumItems.find(i=>i.id===id)
+  if(!item){showToast('Look not found');return}
+  currentResult=item
+  qs('#success-banner').style.display=justGenerated?'flex':'none'
+  qs('#result-title').innerHTML=justGenerated?'Look Ready <span style="color:var(--amber)">✨</span>':'Your Look'
+  const n=(item.product_image_urls?.length)||(item.product_image_url?1:0)||0
+  qs('#result-outfit').textContent=n>1?`AI Virtual Try-On · ${n} items combined`:'AI Virtual Try-On Look'
+  const slides=[{url:item.result_url,look:true}]
+  const prods=item.product_image_urls||(item.product_image_url?[item.product_image_url]:[])
+  prods.forEach(u=>slides.push({url:u,look:false}))
   const car=qs('#result-carousel')
-  car.innerHTML = slides.map((s,i)=>`
-    <div class="car-slide">
-      <img src="${escAttr(s.url)}" alt="" onclick="viewImageFull('${escAttr(s.url)}')" onerror="this.style.opacity='.3'">
-      ${i===0?`<button class="car-fav ${favSet.has(id)?'on':''}" id="car-fav-btn" onclick="toggleFavCurrent()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-      </button>`:''}
-    </div>`).join('')
-
+  car.innerHTML=slides.map((s,i)=>`<div class="car-slide"><img src="${escAttr(s.url)}" alt="" onclick="viewImageFull('${escAttr(s.url)}')" onerror="this.style.opacity='.3'">${i===0?`<button class="car-fav ${favSet.has(id)?'on':''}" id="car-fav-btn" onclick="toggleFavCurrent()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>`:''}</div>`).join('')
   const dots=qs('#result-dots')
-  dots.innerHTML = slides.map((_,i)=>`<div class="dot ${i===0?'on':''}"></div>`).join('')
-  car.onscroll = ()=>{
-    const idx = Math.round(car.scrollLeft / (car.firstElementChild.offsetWidth + 13))
-    dots.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on', i===idx))
-  }
-
-  syncFavUI()
-  showScreen('result')
+  dots.innerHTML=slides.map((_,i)=>`<div class="dot ${i===0?'on':''}"></div>`).join('')
+  car.onscroll=()=>{const idx=Math.round(car.scrollLeft/(car.firstElementChild.offsetWidth+13));dots.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===idx))}
+  syncFavUI();showScreen('result')
 }
 
-function downloadCurrent(){ if (currentResult) downloadTryon(currentResult.id, currentResult.result_url) }
-function shareCurrent(){ if (currentResult) shareItem(currentResult) }
+function downloadCurrent(){if(currentResult)downloadTryon(currentResult.id,currentResult.result_url)}
+function shareCurrent(){if(currentResult)shareItem(currentResult)}
 function toggleFavCurrent(){
-  if (!currentResult) return
-  const id=currentResult.id
-  if (favSet.has(id)){ favSet.delete(id); showToast('Removed from favorites') }
-  else { favSet.add(id); showToast('Added to favorites ♥') }
-  saveFavs(); syncFavUI()
+  if(!currentResult)return;const id=currentResult.id
+  if(favSet.has(id)){favSet.delete(id);showToast('Removed from favorites')}else{favSet.add(id);showToast('Added to favorites ♥')}
+  saveFavs();syncFavUI()
 }
 function syncFavUI(){
-  const on = currentResult && favSet.has(currentResult.id)
-  qs('#car-fav-btn')?.classList.toggle('on', !!on)
-  const ic=qs('#result-fav-ic')
-  if (ic) ic.setAttribute('fill', on ? 'currentColor' : 'none')
-  const action=qs('#result-fav-action')
-  if (action) action.querySelector('span').textContent = on ? 'Favorited' : 'Favorite'
+  const on=currentResult&&favSet.has(currentResult.id)
+  qs('#car-fav-btn')?.classList.toggle('on',!!on)
+  const ic=qs('#result-fav-ic');if(ic)ic.setAttribute('fill',on?'currentColor':'none')
+  const action=qs('#result-fav-action');if(action)action.querySelector('span').textContent=on?'Favorited':'Favorite'
 }
-function loadFavs(){
-  try{ const raw=localStorage.getItem('ba_fav_'+(agentConfig?._id||'')); favSet=new Set(raw?JSON.parse(raw):[]) }
-  catch(e){ favSet=new Set() }
-}
-function saveFavs(){
-  try{ localStorage.setItem('ba_fav_'+(agentConfig?._id||''), JSON.stringify([...favSet])) }catch(e){}
-}
+function loadFavs(){try{const raw=localStorage.getItem('ba_fav_'+(agentConfig?._id||''));favSet=new Set(raw?JSON.parse(raw):[])}catch(e){favSet=new Set()}}
+function saveFavs(){try{localStorage.setItem('ba_fav_'+(agentConfig?._id||''),JSON.stringify([...favSet]))}catch(e){}}
 
-/* ═══════════════════════════════════════════════════════
-   DOWNLOAD / DELETE / SHARE  (same endpoints)
-═══════════════════════════════════════════════════════ */
-async function downloadTryon(id, fallbackUrl){
+async function downloadTryon(id,fallbackUrl){
   showToast('Preparing download…')
   try{
-    if (id){
-      const res=await fetch(`${API}/public/download/${id}?mobile=${encodeURIComponent(mobile)}`)
-      const json=await res.json()
-      if (json.success && json.data?.image_b64){
-        const { image_b64, content_type, filename }=json.data
-        const bytes=Uint8Array.from(atob(image_b64), c=>c.charCodeAt(0))
-        const blob=new Blob([bytes], { type:content_type||'image/jpeg' })
-        const href=URL.createObjectURL(blob)
-        const a=document.createElement('a')
-        a.href=href; a.download=filename||`tryon_${id}.jpg`
-        document.body.appendChild(a); a.click(); document.body.removeChild(a)
-        setTimeout(()=>URL.revokeObjectURL(href),8000)
-        showToast('Downloaded! ✓'); return
+    if(id){
+      const res=await fetch(`${API}/public/download/${id}?mobile=${encodeURIComponent(mobile)}`),json=await res.json()
+      if(json.success&&json.data?.image_b64){
+        const{image_b64,content_type,filename}=json.data
+        const bytes=Uint8Array.from(atob(image_b64),c=>c.charCodeAt(0))
+        const blob=new Blob([bytes],{type:content_type||'image/jpeg'})
+        const href=URL.createObjectURL(blob),a=document.createElement('a')
+        a.href=href;a.download=filename||`tryon_${id}.jpg`;document.body.appendChild(a);a.click();document.body.removeChild(a)
+        setTimeout(()=>URL.revokeObjectURL(href),8000);showToast('Downloaded! ✓');return
       }
     }
-    if (fallbackUrl){ window.open(fallbackUrl,'_blank'); showToast('Opened in new tab') }
-  }catch(e){
-    if (fallbackUrl){ window.open(fallbackUrl,'_blank') } else showToast('Download failed')
-  }
+    if(fallbackUrl){window.open(fallbackUrl,'_blank');showToast('Opened in new tab')}
+  }catch(e){if(fallbackUrl)window.open(fallbackUrl,'_blank');else showToast('Download failed')}
 }
 
 async function deleteTryon(id){
-  if (!confirm('Remove this look from your album?')) return
-  try{ await fetch(`${API}/public/album/${id}?mobile=${encodeURIComponent(mobile)}`, { method:'DELETE' }) }
-  catch(e){ console.warn('[delete]', e.message) }
-  albumItems = albumItems.filter(i=>i.id!==id)
-  favSet.delete(id); saveFavs()
-  renderHome(); renderLooks()
-  if (currentScreen==='result' && currentResult?.id===id) goHome()
+  if(!confirm('Remove this look from your album?'))return
+  try{await fetch(`${API}/public/album/${id}?mobile=${encodeURIComponent(mobile)}`,{method:'DELETE'})}catch(e){console.warn('[delete]',e.message)}
+  albumItems=albumItems.filter(i=>i.id!==id);favSet.delete(id);saveFavs()
+  renderHome();renderLooks();renderRightPanel()
+  if(currentScreen==='result'&&currentResult?.id===id)goHome()
   showToast('Removed from album')
 }
 
 function shareItem(item){
-  const it = item || currentResult
-  if (!it) return
-  if (navigator.share){
-    navigator.share({ url:it.result_url, title:'My Virtual Try-On Look' }).catch(()=>{})
-  } else {
-    navigator.clipboard?.writeText(it.result_url)
-      .then(()=>showToast('Link copied!'))
-      .catch(()=>showToast('Copy the URL from the address bar'))
-  }
+  const it=item||currentResult;if(!it)return
+  if(navigator.share)navigator.share({url:it.result_url,title:'My Virtual Try-On Look'}).catch(()=>{})
+  else navigator.clipboard?.writeText(it.result_url).then(()=>showToast('Link copied!')).catch(()=>showToast('Copy the URL from the address bar'))
 }
 
-/* ═══════════════════════════════════════════════════════
-   FULLSCREEN VIEWER
-═══════════════════════════════════════════════════════ */
-function viewImageFull(url){
-  const src = url || currentResult?.result_url
-  if (!src) return
-  qs('#viewer-img').src=src
-  qs('#viewer').classList.add('show')
-}
-function closeViewer(){ qs('#viewer').classList.remove('show') }
+function viewImageFull(url){const src=url||currentResult?.result_url;if(!src)return;qs('#viewer-img').src=src;qs('#viewer').classList.add('show')}
+function closeViewer(){qs('#viewer').classList.remove('show')}
 
-/* ═══════════════════════════════════════════════════════
-   TOAST + UTILS
-═══════════════════════════════════════════════════════ */
-function showToast(msg){
-  const t=qs('#toast'); t.textContent=msg; t.classList.add('show')
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2800)
-}
-const qs = s => document.querySelector(s)
-function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
-function escAttr(s){ return String(s||'').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
-function hexToRgb(hex){ const r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex); return r?{r:parseInt(r[1],16),g:parseInt(r[2],16),b:parseInt(r[3],16)}:null }
-function darken(hex, pct){
-  const rgb=hexToRgb(hex); if(!rgb) return hex
-  const f=1-pct/100
-  const h=v=>Math.max(0,Math.round(v*f)).toString(16).padStart(2,'0')
-  return '#'+h(rgb.r)+h(rgb.g)+h(rgb.b)
-}
-function genId(){ return 'sess_'+Math.random().toString(36).slice(2)+Date.now().toString(36) }
+function showToast(msg){const t=qs('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
+const qs=s=>document.querySelector(s)
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function escAttr(s){return String(s||'').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function hexToRgb(hex){const r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);return r?{r:parseInt(r[1],16),g:parseInt(r[2],16),b:parseInt(r[3],16)}:null}
+function darken(hex,pct){const rgb=hexToRgb(hex);if(!rgb)return hex;const f=1-pct/100,h=v=>Math.max(0,Math.round(v*f)).toString(16).padStart(2,'0');return'#'+h(rgb.r)+h(rgb.g)+h(rgb.b)}
+function genId(){return'sess_'+Math.random().toString(36).slice(2)+Date.now().toString(36)}
 
-async function resizeImageFile(file, maxPx=1024){
+async function resizeImageFile(file,maxPx=1024){
   return new Promise((res,rej)=>{
     const reader=new FileReader()
     reader.onload=e=>{
       const img=new Image()
       img.onload=()=>{
-        const scale=Math.min(1, maxPx/Math.max(img.width,img.height))
+        const scale=Math.min(1,maxPx/Math.max(img.width,img.height))
         const canvas=document.createElement('canvas')
-        canvas.width=Math.round(img.width*scale)
-        canvas.height=Math.round(img.height*scale)
+        canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale)
         canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
         canvas.toBlob(b=>b?res(b):rej(new Error('Canvas toBlob failed')),'image/jpeg',0.88)
       }
-      img.onerror=rej; img.src=e.target.result
+      img.onerror=rej;img.src=e.target.result
     }
-    reader.onerror=rej; reader.readAsDataURL(file)
+    reader.onerror=rej;reader.readAsDataURL(file)
   })
 }
 
-/* ═══════════════════════════════════════════════════════
-   KEYBOARD
-═══════════════════════════════════════════════════════ */
-document.addEventListener('keydown', e=>{
-  if (e.key==='Escape'){
-    if (qs('#viewer').classList.contains('show')) return closeViewer()
-    if (qs('#as-overlay').classList.contains('show')) return closeActionSheet()
-    if (qs('#drawer-overlay').classList.contains('show')) return closeDrawer()
-    if (qs('#base-overlay').classList.contains('show')) return cancelBase()
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(qs('#viewer').classList.contains('show'))return closeViewer()
+    if(qs('#as-overlay').classList.contains('show'))return closeActionSheet()
+    if(qs('#drawer-overlay').classList.contains('show'))return closeDrawer()
+    if(qs('#base-overlay').classList.contains('show'))return cancelBase()
   }
 })
 
-/* ═══════════════════════════════════════════════════════
-   START
-═══════════════════════════════════════════════════════ */
 boot()
 </script>
 </body>
